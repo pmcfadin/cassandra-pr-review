@@ -123,7 +123,7 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a> pull requests, grouped by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Groups"><a class="stat" href="#g-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-contributor"><span class="count">701</span> Waiting on the contributor</a><a class="stat" href="#g-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-draft"><span class="count">26</span> Drafts</a></nav>
+    <nav class="stats" aria-label="Groups"><a class="stat" href="#g-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-contributor"><span class="count">702</span> Waiting on the contributor</a><a class="stat" href="#g-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-draft"><span class="count">26</span> Drafts</a></nav>
   </header>
   <section class="card group" id="g-ready" aria-labelledby="h-ready">
     <div class="group-head"><h2 id="h-ready">Ready for a committer</h2><span class="count">6</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
@@ -167,8 +167,20 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     </ul>
   </section>
   <section class="card group" id="g-contributor" aria-labelledby="h-contributor">
-    <div class="group-head"><h2 id="h-contributor">Waiting on the contributor</h2><span class="count">701</span><p class="hint">The contributor has fixes to make first.</p></div>
+    <div class="group-head"><h2 id="h-contributor">Waiting on the contributor</h2><span class="count">702</span><p class="hint">The contributor has fixes to make first.</p></div>
     <ul>
+      <li class="item" data-pr="5450">
+        <a class="main" href="pr/5450/"><span class="num">#5450</span><span class="title">CASSANDRA-21232: Authenticated DoS via `ALTER ROLE ... WITH HASHED PASSWORD`</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 420 lines in 8 files</span></div>
+        <div class="sub">maoling into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21232">CASSANDRA-21232</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5450">GitHub PR</a> · Updated 2026-11-29</div>
+      </li>
+      <li class="item" data-pr="5139">
+        <a class="main" href="pr/5139/"><span class="num">#5139</span><span class="title">CASSANDRA-21670 Remove Cassandra&#x27;s requirement for the Java security manager</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 5218 lines in 68 files</span></div>
+        <div class="sub">JeremiahDJordan into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21670">CASSANDRA-21670</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5139">GitHub PR</a> · Updated 2026-11-29</div>
+      </li>
       <li class="item" data-pr="5449">
         <a class="main" href="pr/5449/"><span class="num">#5449</span><span class="title">[CASSANDRA-21908] Isolate RandomDifferentialCompactionTest examples in per-example keyspaces</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 40 lines in 1 file</span></div>
@@ -198,12 +210,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 11 lines in 1 file</span></div>
         <div class="sub">netudima into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21867">CASSANDRA-21867</a> ·
           <a href="https://github.com/apache/cassandra/pull/5387">GitHub PR</a> · Updated 2026-11-26</div>
-      </li>
-      <li class="item" data-pr="5139">
-        <a class="main" href="pr/5139/"><span class="num">#5139</span><span class="title">CASSANDRA-21670 Remove Cassandra&#x27;s requirement for the Java security manager</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 5204 lines in 68 files</span></div>
-        <div class="sub">JeremiahDJordan into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21670">CASSANDRA-21670</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5139">GitHub PR</a> · Updated 2026-11-26</div>
       </li>
       <li class="item" data-pr="5447">
         <a class="main" href="pr/5447/"><span class="num">#5447</span><span class="title">[CASSANDRA-21796-trunk] Reduce single-partition read allocations</span></a>
