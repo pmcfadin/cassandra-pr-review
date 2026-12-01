@@ -148,7 +148,8 @@ class Cli(unittest.TestCase):
             os.makedirs(s)
             make_report(os.path.join(s, "pr", "5000", "index.html"), number=5000)  # pre-project layout
             self.assertEqual(real_main(["poll", "--site", s, "--limit", "2"]), 0)
-            self.assertEqual(site.published_heads(s), {})  # a dry run writes nothing, not even the migration
+            self.assertFalse(os.path.exists(os.path.join(s, "cassandra")))  # a dry run writes nothing, not even the migration
+            self.assertEqual(site.published_heads(s), {("cassandra", 5000): "a" * 40})  # but it reads the old layout
             self.assertEqual(real_main(["poll", "--run"]), 2)  # --run needs --site
             seen = []
             with mock.patch.object(cli, "main", side_effect=lambda argv: seen.append(argv) or fake_main(argv)):

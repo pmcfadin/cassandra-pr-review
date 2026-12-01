@@ -12,7 +12,9 @@ import re
 CONFIG_DIR = os.path.join(os.path.dirname(__file__), "config", "projects")
 DEFAULT = "cassandra"
 _REF_RE = re.compile(r"^(?:(?P<project>[\w.-]+(?:/[\w.-]+)?)#)?(?P<number>\d+)$")
-_URL_RE = re.compile(r"^https://github\.com/(?P<project>[\w.-]+/[\w.-]+)/pull/(?P<number>\d+)/?$")
+# A PR URL as copied from the browser may name a tab, a commit or a comment after the number.
+_URL_RE = re.compile(r"^https://github\.com/(?P<project>[\w.-]+/[\w.-]+)/pull/(?P<number>\d+)"
+                     r"(?:/(?:files|commits|checks)(?:/[\w.-]*)?)?/?(?:[?#].*)?$")
 
 
 class ProjectError(Exception):
@@ -114,8 +116,15 @@ def by_repo(repo):
 
 
 def lookup(name):
-    """A project by slug or by `owner/repo`."""
-    return by_repo(name) if "/" in name else load(name)
+    """A project by slug, repository name (`cassandra-sidecar`) or `owner/repo`, in any letter case."""
+    name = (name or "").strip()
+    if "/" in name:
+        return by_repo(name)
+    low = name.lower()
+    for slug in slugs():
+        if low in (slug, load(slug).clone_name.lower()):
+            return load(slug)
+    return load(low)  # raises the "unknown project" error
 
 
 def of(bundle):

@@ -210,6 +210,13 @@ class Merge(unittest.TestCase):
             with open(os.path.join(self.site, *p)) as f:
                 self.assertEqual(f.read(), before[n])
 
+    def test_an_unmigrated_site_still_reports_its_heads(self):
+        self.legacy(5000, head="a" * 40)
+        self.legacy(5001, head="b" * 40)
+        self.put(5001, head="c" * 40)  # the new place wins
+        self.assertEqual(site.published_heads(self.site),
+                         {("cassandra", 5000): "a" * 40, ("cassandra", 5001): "c" * 40})
+
     def test_migration_keeps_a_richer_report_already_moved(self):
         self.put(5000, review=True)
         self.legacy(5000)

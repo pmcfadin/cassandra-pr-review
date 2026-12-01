@@ -69,7 +69,11 @@ def report_path(site_dir, slug, number):
 
 
 def published_reports(site_dir):
-    """{(project slug, PR number): report model} for every readable <project>/pr/<N>/index.html under site_dir."""
+    """{(project slug, PR number): report model} for every readable <project>/pr/<N>/index.html under site_dir.
+
+    A site not migrated yet still has Cassandra reports at pr/<N>/; they count too (the new place wins), so a
+    read-only look at such a site does not see every report as missing.
+    """
     out = {}
     for slug in project_mod.slugs():
         for path in glob.glob(os.path.join(site_dir, slug, "pr", "*", "index.html")):
@@ -79,6 +83,13 @@ def published_reports(site_dir):
                 continue
             if model and model_slug(model) == slug:
                 out[(slug, model["pr"]["number"])] = model
+    for path in glob.glob(os.path.join(site_dir, "pr", "*", "index.html")):
+        try:
+            model = read_model(path)
+        except (OSError, ValueError):
+            continue
+        if model and model_slug(model) == project_mod.DEFAULT:
+            out.setdefault((project_mod.DEFAULT, model["pr"]["number"]), model)
     return out
 
 

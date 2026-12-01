@@ -38,6 +38,13 @@ class Profiles(unittest.TestCase):
             "apache/cassandra-analytics#260": ("analytics", 260),
             "https://github.com/apache/cassandra-sidecar/pull/397": ("sidecar", 397),
             "https://github.com/apache/cassandra/pull/5201/": ("cassandra", 5201),
+            "cassandra-sidecar#397": ("sidecar", 397),
+            "Sidecar#397": ("sidecar", 397),
+            "Apache/Cassandra-Analytics#260": ("analytics", 260),
+            "https://github.com/apache/cassandra-sidecar/pull/397/files": ("sidecar", 397),
+            "https://github.com/apache/cassandra-sidecar/pull/397/commits/" + "a" * 40: ("sidecar", 397),
+            "https://github.com/apache/cassandra/pull/5201#issuecomment-123456": ("cassandra", 5201),
+            "https://github.com/apache/cassandra/pull/5201/files?diff=split#diff-ab": ("cassandra", 5201),
         }
         for text, want in cases.items():
             p, n = project.parse_ref(text)
