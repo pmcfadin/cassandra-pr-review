@@ -79,6 +79,22 @@ def write(wt, rel, text):
 FOO = "package org.x;\n\npublic class Foo\n{\n    public int size()\n    {\n        return 1;\n    }\n}\n"
 
 
+class ContainedProjects(unittest.TestCase):
+    def test_dirs_outside_the_clone_are_dropped(self):
+        with tempfile.TemporaryDirectory() as d:
+            wt, outside = os.path.join(d, "clone"), os.path.join(d, "outside")
+            for x in ("core", "nested/lib"):
+                os.makedirs(os.path.join(wt, x))
+            os.makedirs(outside)
+            os.symlink(outside, os.path.join(wt, "linked"))
+            dirs = {":": "", ":core": "core", ":lib": "nested/lib", ":up": "../outside", ":abs": outside,
+                    ":sneaky": "core/../../outside", ":linked": "linked"}
+            java = set(dirs)
+            kept, kept_java = gradle.contained_projects(wt, dirs, java)
+            self.assertEqual(kept, {":": "", ":core": "core", ":lib": "nested/lib"})
+            self.assertEqual(kept_java, {":", ":core", ":lib"})
+
+
 class Tree(unittest.TestCase):
     def setUp(self):
         self.wt = tempfile.mkdtemp()

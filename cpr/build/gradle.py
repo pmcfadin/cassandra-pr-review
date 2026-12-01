@@ -45,6 +45,18 @@ def dtest_jar_name(text):
     return (m[1], m[2]) if m else None
 
 
+def contained_projects(wt, dirs, java):
+    """(dirs, java) without the projects whose directory is not inside the clone.
+
+    projects.tsv is written by the PR's own build, so a directory may be absolute, climb with `..` or sit behind a
+    symlink; cpr reads and copies from these directories in its own, unsandboxed process.
+    """
+    root = os.path.realpath(wt)
+    ok = {path for path, d in dirs.items() if os.path.commonpath(
+        [root, os.path.realpath(os.path.join(root, d))]) == root}
+    return {p: d for p, d in dirs.items() if p in ok}, {p for p in java if p in ok}
+
+
 def pins(text):
     """[(branch, sha)] from the CANDIDATE_BRANCHES of a build-dtest-jars.sh."""
     return PIN.findall(text or "")
@@ -286,7 +298,7 @@ class GradleBuild(runner.Build):
         if p.rc == 0:
             tsv = os.path.join(self.wt, "build", "cpr", "projects.tsv")
             with open(tsv) if _regular(tsv) else open(os.devnull) as f:
-                self.projects, self.java = parse_projects(f.read())
+                self.projects, self.java = contained_projects(self.wt, *parse_projects(f.read()))
             self.modules = select.gradle_modules(self.wt, self.projects)
             skip = set(self.bcfg.get("skip_modules", ()))
             tasks = [f"{path}:testClasses" for path, d in sorted(self.projects.items())
