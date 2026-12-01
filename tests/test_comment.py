@@ -131,8 +131,14 @@ class PagesBase(unittest.TestCase):
         with mock.patch.dict(os.environ, {"CPR_PAGES_BASE": "https://reviews.example.org/"}):
             self.assertEqual(self.base_for(None), "https://reviews.example.org")
 
+    def test_old_style_base_ending_in_pr_is_explained(self):
+        with mock.patch.dict(os.environ, {"CPR_PAGES_BASE": "https://x.github.io/repo/pr"}):
+            with self.assertRaisesRegex(comment.CommentError, "site root"):
+                self.base_for(None)
+
     def test_unknown_origin_refuses(self):
-        for origin in (None, "git@gitlab.com:someone/cassandra-pr-review.git"):
+        for origin in (None, "git@gitlab.com:someone/cassandra-pr-review.git", "https://notgithub.com/owner/repo",
+                       "git@evilgithub.com:owner/repo.git", "https://evil.example/github.com/owner/repo"):
             with self.assertRaises(comment.CommentError):
                 self.base_for(origin)
 

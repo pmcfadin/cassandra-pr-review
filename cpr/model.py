@@ -78,7 +78,9 @@ def _github_row(gh, head):
     if gh.get("status") != "ok" or not c["total"]:
         return None
     overall = "running" if c["pending"] else "failed" if c["failed"] else "passed"
-    wf = (gh.get("workflow_runs") or [{}])[0]
+    runs = gh.get("workflow_runs") or []
+    # the newest run that actually ran jobs: an old action_required run must not be the link
+    wf = next((w for w in runs if w.get("conclusion") != "action_required"), (runs or [{}])[0])
     return {"attachment": f"GitHub Actions ({c['total']} checks)", "url": wf.get("url"), "created": None,
             "sha": head, "sha_matches": True, "passed": c["passed"], "failed": c["failed"], "skipped": c["skipped"],
             "total": c["total"], "overall": overall, "has_upgrade_tests": None,
@@ -125,13 +127,13 @@ COMPLEXITY_DARK = 30  # top ~1% of trunk methods
 
 
 def complexity_table(bundle):
-    is_test = lambda p: project_mod.of(bundle).static_kind(str(p or "")) == "test"  # noqa: E731
     """Changed methods with a cognitive complexity score after the patch, most complex first.
 
     Each row: score, base (None for a new method), change (new/worse/same/better), method, class, file, test,
     band (darkred/red/yellow/green). Dark red from COMPLEXITY_DARK, red at or above the PMD threshold (15),
     yellow from COMPLEXITY_YELLOW, green below. Methods the PR added or made more complex come first.
     """
+    is_test = lambda p: project_mod.of(bundle).static_kind(str(p or "")) == "test"  # noqa: E731
     sa = bundle.get("static_analysis") or {}
     if sa.get("status") != "ran" or ((sa.get("tools") or {}).get("pmd") or {}).get("status") != "ran":
         return {"status": "unavailable", "threshold": None, "yellow": COMPLEXITY_YELLOW, "rows": [], "removed": 0}
@@ -168,7 +170,6 @@ def pmd_rule_url(version, category, rule):
 
 
 def pmd_rules_block(bundle):
-    is_test = lambda p: project_mod.of(bundle).static_kind(str(p or "")) == "test"  # noqa: E731
     """The PMD rules block: introduced violations per rule, coloured by category.
 
     rows: rules outside house style and not usual for Cassandra, red then yellow then green, most introduced first,
@@ -178,6 +179,7 @@ def pmd_rules_block(bundle):
     rate for this many added lines (observed vs expected); their test-file violations stay in rows. house and usual
     are counted but never listed per line.
     """
+    is_test = lambda p: project_mod.of(bundle).static_kind(str(p or "")) == "test"  # noqa: E731
     sa = bundle.get("static_analysis") or {}
     pr = sa.get("pmd_rules") or {}
     pmd = (sa.get("tools") or {}).get("pmd") or {}

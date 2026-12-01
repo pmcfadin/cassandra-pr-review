@@ -228,7 +228,9 @@ class GradleBuild(runner.Build):
             raise Stop("unknown", f"could not read the dtest jar the merge-base wants from {dcfg['declared_in']}")
         name, version = want
         shade = self.show(self.mb, dcfg["shade"]) or ""
-        key = hashlib.sha256((script + shade).encode()).hexdigest()[:12]
+        # the whole scripts directory is copied and run, so its tree id (not only the two files) is part of the key
+        tree = self.git("inspect", "-C", self.wt, "rev-parse", f"{self.mb}:{os.path.dirname(dcfg['shade'])}", check=False)
+        key = hashlib.sha256((script + shade + (tree.out.strip() if tree.rc == 0 else "")).encode()).hexdigest()[:12]
         cached = os.path.join(self.dtest_cache, key, name)
         if not os.path.isfile(cached):
             if not build:
@@ -405,6 +407,8 @@ class GradleBuild(runner.Build):
         if not classes:
             shutil.rmtree(root, ignore_errors=True)
             return None
+        # only jars that sit in this run's Gradle home or Maven repo, not wherever the head's own build points. The head
+        # build can write both (they are not trusted content); this only keeps PMD's classpath inside the run.
         trusted = tuple(sandbox.norm(x) + os.sep for x in (self.gradle, self.m2))
         seen = set()
         for listing in sorted(glob.glob(os.path.join(self.wt, "build", "cpr", "classpath", "*.txt"))):

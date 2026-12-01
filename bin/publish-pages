@@ -32,7 +32,7 @@ print(f"{len(rows)} report(s) on the site")
 PY
 
 # Never publish local paths (home directory or this checkout).
-if grep -rlF --include=index.html -e "$HOME/" -e "$ROOT/" "$SITE" 2>/dev/null; then
+if grep -rlIF --exclude-dir=.git -e "$HOME/" -e "$ROOT/" "$SITE" 2>/dev/null; then
   echo "refusing to publish: the files above contain local paths" >&2
   git -C "$ROOT" worktree remove --force "$SITE"
   exit 1

@@ -109,6 +109,13 @@ class GitHubCi(unittest.TestCase):
         self.assertEqual(ci["failures"], ["it"])
         self.assertEqual(m["project"]["ci_provider"], "github-checks")
 
+    def test_branch_row_does_not_link_an_approval_pending_run(self):
+        wf = [{"name": "CI", "status": "completed", "conclusion": "action_required", "url": "https://github.com/x/old"},
+              {"name": "CI", "status": "completed", "conclusion": "success", "url": "https://github.com/x/ran"}]
+        b = with_runs(sidecar_bundle(), [run_("unit")], wf)
+        m = model.build(b, checks.run_all(b), triage(b), render.load_docs(), diffview.unavailable("x"))
+        self.assertEqual(next(r for r in m["branches"] if r["is_self"])["ci"]["url"], "https://github.com/x/ran")
+
     def test_cassandra_still_reads_jira(self):
         b = bundle()
         b["ci"]["github"] = {"status": "ok", "check_runs": [], "workflow_runs": []}  # ignored for Cassandra

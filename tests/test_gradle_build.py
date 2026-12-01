@@ -349,6 +349,21 @@ class Dtest(RunnerBase):
         self.assertEqual(st["status"], "unknown")
         self.assertIn("symbolic link", st["reason"])
 
+    def test_cache_key_covers_every_script_the_build_runs(self):
+        """The whole scripts/ directory is copied and run, so a helper-script change must not reuse a stale jar."""
+        import hashlib
+        key = hashlib.sha256((self.script_text + "ant dtest-jar\n" + "1" * 40).encode()).hexdigest()[:12]
+        cached = os.path.join(self.work, "build-cache", "sidecar", "dtest-jars", key, "dtest-4.1.11.jar")
+        os.makedirs(os.path.dirname(cached))
+        with open(cached, "w") as f:
+            f.write("jar")
+        same = {**self.shows_script(), **self.happy(), f"rev-parse {MB}:scripts": (0, "1" * 40 + "\n", "", {})}
+        self.assertEqual(self.go(same, offline=True)[1]["status"], "pass")
+        changed = {**same, f"rev-parse {MB}:scripts": (0, "2" * 40 + "\n", "", {})}
+        st = self.go(changed, offline=True)[1]
+        self.assertEqual(st["status"], "unknown")
+        self.assertIn("is not cached", st["reason"])
+
     def test_offline_without_a_cached_jar_is_unknown(self):
         sh, st = self.go({**self.shows_script(), **self.happy()}, offline=True)
         self.assertEqual(st["status"], "unknown")

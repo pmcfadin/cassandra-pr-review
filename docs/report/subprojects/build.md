@@ -6,7 +6,7 @@ Three checks read the saved result of `cpr build <PR>`: whether the PR compiled,
 
 For Cassandra Sidecar and Cassandra Analytics, `cpr build` runs the project's own Gradle build, in a sandbox, as follows:
 
-1. **Wrapper check.** A PR that changes the Gradle wrapper (`gradlew`, `gradle/wrapper/`) is not built. The wrapper chooses and runs the Gradle distribution, so the PR would choose what runs.
+1. **Wrapper check.** A PR that changes the Gradle wrapper (`gradlew`, `gradle/wrapper/`) is not built. The wrapper chooses and runs the Gradle distribution, so the PR would choose what runs. This keeps the Gradle distribution the merge-base's; it is not what contains the PR's code. A head can still change `gradle.properties` or `build.gradle`, so the sandbox (offline, no network, writes only in the run directory) is the control.
 2. **Resolve at the merge-base.** At the merge-base (trusted code), with network, cpr's own init script resolves every dependency into the run's Gradle home. It also uses an empty Maven repository of its own, never `~/.m2`.
 3. **Sidecar's dtest jar.** Sidecar's test fixtures compile against an in-JVM dtest jar. It is built from the Cassandra sha that the merge-base's `scripts/build-dtest-jars.sh` pins, and shaded by the merge-base's `scripts/build-shaded-dtest-jar-local.sh`. The jar is cached, so later builds reuse it.
 4. **Build the head.** At the PR head, offline and with no network, Gradle compiles every Java module, then runs the selected unit test classes with JaCoCo. The selected classes are the PR's own tests, `FooTest` for a changed `Foo`, and tests that reference the changed classes.

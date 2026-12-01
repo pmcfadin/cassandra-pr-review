@@ -37,13 +37,18 @@ call. Resolution runs at the merge-base in the networked profile; the head runs 
 no-network profile. Gradle's "No cached version ... available for offline mode" / "Could not resolve all
 files" maps to unknown with "did the PR add or change one?".
 
+The wrapper check is not the security boundary. A head can still set `org.gradle.java.home`,
+`org.gradle.jvmargs`, `systemProp.*` in `gradle.properties` or add toolchain resolvers, and `build.gradle` is
+arbitrary code anyway. The control is the sandbox: head code runs only offline, in the no-network profile, and
+may write only inside the run directory. The check keeps the Gradle distribution the merge-base's.
+
 ### D4. Sidecar's dtest jar
 Profile `build.dtest_jar` names the file that declares the jar (`test-common/build.gradle`), the pin script
 and the shade script. The jar name comes from the declaring file at the merge-base, the Cassandra sha from
 the pin whose `build.xml` `base.version` matches. The shade script, copied from the merge-base into the
 writable Cassandra checkout, runs in the networked profile with ANT_ARGS, M2_HOME, MAVEN_USER_HOME and
 MAVEN_OPTS pointed at run-local dirs. The result is cached at
-`.work/build-cache/<slug>/dtest-jars/<sha256 of both scripts>/`.
+`.work/build-cache/<slug>/dtest-jars/<sha256 of both scripts and the scripts/ tree id>/`.
 
 ### D5. Steps at the head
 `cprProjects`, then `testClasses` of every Java project not in `build.skip_modules` (so a compile break in

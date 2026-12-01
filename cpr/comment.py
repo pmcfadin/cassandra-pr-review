@@ -16,7 +16,7 @@ from cpr import VERSION, net, project as project_mod, site
 from cpr.ingest import bundle as bundle_mod
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_GITHUB_REMOTE = re.compile(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?/?$")
+_GITHUB_REMOTE = re.compile(r"(?:^|@|://)github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?/?$")
 MAX_CHARS = 1500
 MAX_REASONS = 5
 PUBLISH_FIRST = "publish first: run bin/publish-pages"
@@ -55,7 +55,11 @@ def pages_base():
     """Root of the site bin/publish-pages publishes: $CPR_PAGES_BASE, else the GitHub Pages site of this checkout's origin."""
     env = os.environ.get("CPR_PAGES_BASE", "").strip()
     if env:
-        return env.rstrip("/")
+        env = env.rstrip("/")
+        if env.endswith("/pr"):  # before the project level this pointed at <site>/pr
+            raise CommentError(f"CPR_PAGES_BASE={env} ends in /pr: it is now the site root (reports are at "
+                               f"<root>/<project>/pr/<N>/); drop the /pr")
+        return env
     url = origin_url()
     m = _GITHUB_REMOTE.search(url or "")
     if not m:
