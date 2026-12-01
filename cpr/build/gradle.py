@@ -66,6 +66,30 @@ def _regular(path):
     return os.path.isfile(path) and not os.path.islink(path)
 
 
+def plant_jar(root, into, jar):
+    """Copy `jar` to <root>/<into>/<its name>, in cpr's own unsandboxed process, without following a link.
+
+    The checkout is the PR's, so any path component in it may be a symlink the PR planted; writing through one
+    would overwrite a file outside the clone. Each component is checked with lstat and the file is created with
+    O_NOFOLLOW (so a link swapped in after the check fails too).
+    """
+    cur = root
+    for part in [x for x in into.split("/") if x] + [os.path.basename(jar)]:
+        cur = os.path.join(cur, part)
+        if os.path.islink(cur):
+            raise Stop("unknown", f"the PR's checkout has a symbolic link at {os.path.relpath(cur, root)}; "
+                                  "not copying the dtest jar through it")
+        if cur != os.path.join(root, *[x for x in into.split("/") if x], os.path.basename(jar)):
+            os.makedirs(cur, exist_ok=True)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        fd = os.open(cur, flags, 0o644)
+    except OSError as e:
+        raise Stop("unknown", f"could not copy the dtest jar into the PR's checkout: {e}")
+    with os.fdopen(fd, "wb") as out, open(jar, "rb") as src:
+        shutil.copyfileobj(src, out)
+
+
 def find_results(wt, since):
     """(TEST-*.xml paths, JaCoCo XML paths) under any build/ directory of `wt`, written at or after `since`.
 
@@ -254,9 +278,7 @@ class GradleBuild(runner.Build):
         self.git("clone", "-C", self.wt, "checkout", "--quiet", "--detach", self.head)
         dcfg = self.bcfg.get("dtest_jar")
         if dcfg and self.dtest:
-            into = os.path.join(self.wt, dcfg["into"])
-            os.makedirs(into, exist_ok=True)
-            shutil.copyfile(self.dtest, os.path.join(into, os.path.basename(self.dtest)))
+            plant_jar(self.wt, dcfg["into"], self.dtest)
         p = self.sandboxed("build", self.gradlew("cprProjects"), check=False)
         text = p.out + p.err
         if p.timed_out:

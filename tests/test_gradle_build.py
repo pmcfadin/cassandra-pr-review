@@ -267,20 +267,71 @@ class Dtest(RunnerBase):
         os.makedirs(os.path.dirname(cached))
         with open(cached, "w") as f:
             f.write("jar")
-        seen = {}
         script = {**self.shows_script(), **self.happy()}
-        real_copy = shutil.copyfile
+        copied = {}
+        real = gradle.plant_jar
 
-        def spy(src, dst, **k):
-            if dst.endswith(os.path.join("dtest-jars", "dtest-4.1.11.jar")) and "buildclone" in dst:
-                seen["dst"] = dst
-            return real_copy(src, dst, **k)
-        with mock.patch.object(gradle.shutil, "copyfile", side_effect=spy):
+        def spy(root, into, jar):
+            real(root, into, jar)
+            with open(os.path.join(root, into, os.path.basename(jar))) as f:
+                copied["text"] = f.read()
+            copied["into"] = into
+        with mock.patch.object(gradle, "plant_jar", side_effect=spy):
             sh, st = self.go(script)
         self.assertEqual(st["status"], "pass")
-        self.assertTrue(seen.get("dst"))
+        self.assertEqual(copied, {"text": "jar", "into": "dtest-jars"})
         self.assertTrue(any("Compiled against dtest-4.1.11.jar" in n for n in st["notes"]))
         self.assertFalse(any("sh" in c["cmd"] and c["cmd"][-1].endswith("build-shaded-dtest-jar-local.sh") for c in sh.calls))
+
+    def _cached_jar(self):
+        import hashlib
+        key = hashlib.sha256((self.script_text + "ant dtest-jar\n").encode()).hexdigest()[:12]
+        cached = os.path.join(self.work, "build-cache", "sidecar", "dtest-jars", key, "dtest-4.1.11.jar")
+        os.makedirs(os.path.dirname(cached))
+        with open(cached, "w") as f:
+            f.write("jar")
+
+    def _head_plants(self, plant):
+        """Run the build with a shell whose checkout of the head creates what `plant(wt)` makes."""
+        class Shell(FakeShell):
+            def run(inner, cmd, env=None, cwd=None, timeout=None):
+                p = super().run(cmd, env=env, cwd=cwd, timeout=timeout)
+                if cmd[0] == "git" and "checkout" in cmd and cmd[-1] == HEAD:
+                    plant(cmd[cmd.index("-C") + 1])
+                return p
+        sh = Shell({**self.shows_script(), **self.happy()})
+        _, st = runner.build(self.bundle, self.work, self.cfg, self.decision, shell=sh, root=self.work, home=self.work,
+                             select_fn=lambda *a: SEL, cov_fn=lambda *a: {"files": {}, "total": {
+                                 "covered": 0, "partial": 0, "missed": 0, "nonexec": 0, "executable": 0, "pct_executed": 0.0}})
+        return sh, st
+
+    def test_a_symlinked_jar_path_is_not_written_through(self):
+        self._cached_jar()
+        victim = os.path.join(self.work, "victim.txt")
+        with open(victim, "w") as f:
+            f.write("precious")
+
+        def plant(wt):
+            os.makedirs(os.path.join(wt, "dtest-jars"))
+            os.symlink(victim, os.path.join(wt, "dtest-jars", "dtest-4.1.11.jar"))
+        sh, st = self._head_plants(plant)
+        with open(victim) as f:
+            self.assertEqual(f.read(), "precious")
+        self.assertEqual(st["status"], "unknown")
+        self.assertIn("symbolic link", st["reason"])
+        self.assertEqual(self.gradle_calls(sh)[1:], [])
+
+    def test_a_symlinked_jar_directory_is_not_written_through(self):
+        self._cached_jar()
+        outside = os.path.join(self.work, "outside")
+        os.makedirs(outside)
+
+        def plant(wt):
+            os.symlink(outside, os.path.join(wt, "dtest-jars"))
+        sh, st = self._head_plants(plant)
+        self.assertEqual(os.listdir(outside), [])
+        self.assertEqual(st["status"], "unknown")
+        self.assertIn("symbolic link", st["reason"])
 
     def test_offline_without_a_cached_jar_is_unknown(self):
         sh, st = self.go({**self.shows_script(), **self.happy()}, offline=True)
