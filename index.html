@@ -123,7 +123,7 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a> pull requests, grouped by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Groups"><a class="stat" href="#g-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-contributor"><span class="count">703</span> Waiting on the contributor</a><a class="stat" href="#g-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-draft"><span class="count">26</span> Drafts</a></nav>
+    <nav class="stats" aria-label="Groups"><a class="stat" href="#g-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-contributor"><span class="count">704</span> Waiting on the contributor</a><a class="stat" href="#g-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-draft"><span class="count">26</span> Drafts</a></nav>
   </header>
   <section class="card group" id="g-ready" aria-labelledby="h-ready">
     <div class="group-head"><h2 id="h-ready">Ready for a committer</h2><span class="count">6</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
@@ -167,8 +167,26 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     </ul>
   </section>
   <section class="card group" id="g-contributor" aria-labelledby="h-contributor">
-    <div class="group-head"><h2 id="h-contributor">Waiting on the contributor</h2><span class="count">703</span><p class="hint">The contributor has fixes to make first.</p></div>
+    <div class="group-head"><h2 id="h-contributor">Waiting on the contributor</h2><span class="count">704</span><p class="hint">The contributor has fixes to make first.</p></div>
     <ul>
+      <li class="item" data-pr="5440">
+        <a class="main" href="pr/5440/"><span class="num">#5440</span><span class="title">CASSANDRA-21910: Allow reading SAI index from remote storage</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 478 lines in 4 files</span></div>
+        <div class="sub">lukasz-antoniak into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21910">CASSANDRA-21910</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5440">GitHub PR</a> · Updated 2026-12-01</div>
+      </li>
+      <li class="item" data-pr="5351">
+        <a class="main" href="pr/5351/"><span class="num">#5351</span><span class="title">CASSANDRA-21837: Fix incorrect client warnings on GRANT ALL/ REVOKE ALL; Add stateful test for authorization</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 647 lines in 4 files</span></div>
+        <div class="sub">aparna0522 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21837">CASSANDRA-21837</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5351">GitHub PR</a> · Updated 2026-12-01</div>
+      </li>
+      <li class="item" data-pr="5452">
+        <a class="main" href="pr/5452/"><span class="num">#5452</span><span class="title">ADD IDENTITY should check inherited superuser status of the target role</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 51 lines in 2 files</span></div>
+        <div class="sub">frankgh into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21922">CASSANDRA-21922</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5452">GitHub PR</a> · Updated 2026-12-01</div>
+      </li>
       <li class="item" data-pr="5451">
         <a class="main" href="pr/5451/"><span class="num">#5451</span><span class="title">CASSANDRA-21919 5.0 update netty to 4.1.141 and netty-tcnative to 2.0.85</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 168 lines in 4 files</span></div>
@@ -228,12 +246,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 45 lines in 2 files</span></div>
         <div class="sub">arvindKandpal-ksolves into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21915">CASSANDRA-21915</a> ·
           <a href="https://github.com/apache/cassandra/pull/5446">GitHub PR</a> · Updated 2026-11-25</div>
-      </li>
-      <li class="item" data-pr="5440">
-        <a class="main" href="pr/5440/"><span class="num">#5440</span><span class="title">CASSANDRA-21910: Allow reading SAI index from remote storage</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 478 lines in 4 files</span></div>
-        <div class="sub">lukasz-antoniak into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21910">CASSANDRA-21910</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5440">GitHub PR</a> · Updated 2026-11-24</div>
       </li>
       <li class="item" data-pr="5261">
         <a class="main" href="pr/5261/"><span class="num">#5261</span><span class="title">CASSANDRA-21756: Add configurable authentication timeout for native transport connections</span></a>
@@ -618,12 +630,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 5 lines in 1 file</span></div>
         <div class="sub">alanwang67 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21851">CASSANDRA-21851</a> ·
           <a href="https://github.com/apache/cassandra/pull/5362">GitHub PR</a> · Updated 2026-11-09</div>
-      </li>
-      <li class="item" data-pr="5351">
-        <a class="main" href="pr/5351/"><span class="num">#5351</span><span class="title">CASSANDRA-21837: Add stateful test for Cassandra Auth and Permissions System</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 622 lines in 1 file</span></div>
-        <div class="sub">aparna0522 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21837">CASSANDRA-21837</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5351">GitHub PR</a> · Updated 2026-11-09</div>
       </li>
       <li class="item" data-pr="5298">
         <a class="main" href="pr/5298/"><span class="num">#5298</span><span class="title">CASSANDRA-21750: Send TLS SNI from cqlsh</span></a>
