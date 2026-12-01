@@ -30,8 +30,19 @@ def _rel(name, root):
     return name[len(prefix):] if name.startswith(prefix) else name
 
 
+def _kill_group(pgid):
+    try:
+        os.killpg(pgid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass  # nothing of the step is left
+
+
 def execute(cmd, env, timeout, cwd=None):
-    """Run cmd in its own process group. Returns (returncode or None on timeout, stdout, stderr, seconds)."""
+    """Run cmd in its own process group. Returns (returncode or None on timeout, stdout, stderr, seconds).
+
+    Whatever the step started is killed when it ends, not only on a timeout: a detached child left running (a build
+    daemon, a test fork) would otherwise go on writing into files the next step trusts.
+    """
     start = time.monotonic()
     proc = subprocess.Popen(cmd, env=env, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                             start_new_session=True)
@@ -39,9 +50,11 @@ def execute(cmd, env, timeout, cwd=None):
         out, err = proc.communicate(timeout=timeout)
         rc = proc.returncode
     except subprocess.TimeoutExpired:
-        os.killpg(proc.pid, signal.SIGKILL)
+        _kill_group(proc.pid)
         out, err = proc.communicate()
         rc = None
+    finally:
+        _kill_group(proc.pid)
     return rc, out, err, round(time.monotonic() - start, 2)
 
 

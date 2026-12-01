@@ -8,6 +8,7 @@ import os
 import stat
 import subprocess
 import tempfile
+import time
 import unittest
 import zipfile
 from unittest import mock
@@ -638,6 +639,36 @@ class RealPr5201(unittest.TestCase):
         introduced = [f for f in out["complexity"]["findings"] if f["classification"].startswith("introduced")]
         self.assertEqual(introduced, [])
         self.assertEqual(out["duplication"], [])
+
+
+class ExecuteLeavesNothingBehind(unittest.TestCase):
+    """A detached child of a finished step must not outlive it (it could tamper with the next step's files)."""
+
+    @staticmethod
+    def alive(pid):
+        deadline = time.monotonic() + 3
+        while time.monotonic() < deadline:
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                return False
+            time.sleep(0.05)
+        return True
+
+    def test_detached_child_is_killed_when_the_step_exits(self):
+        rc, out, _, _ = run.execute(["sh", "-c", "sleep 60 >/dev/null 2>&1 & echo $!"], None, 10)
+        pid = int(out.strip())
+        self.addCleanup(lambda: os.kill(pid, 9) if self.alive_now(pid) else None)
+        self.assertEqual(rc, 0)
+        self.assertFalse(self.alive(pid), "a child of the step is still running after it finished")
+
+    @staticmethod
+    def alive_now(pid):
+        try:
+            os.kill(pid, 0)
+            return True
+        except ProcessLookupError:
+            return False
 
 
 if __name__ == "__main__":
