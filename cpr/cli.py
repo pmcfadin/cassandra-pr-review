@@ -441,6 +441,9 @@ def main(argv=None):
     if getattr(args, "work_dir", None):
         # This checkout's reports/ belongs with its own .work; another work dir (tests, CI) migrates only itself.
         work = os.path.abspath(args.work_dir)
-        layout.migrate(work, layout.reports_dir(ROOT) if work == os.path.abspath(default_work) else None,
-                       log=lambda m: print(f"  {m}", file=sys.stderr))
+        try:
+            layout.migrate(work, layout.reports_dir(ROOT) if work == os.path.abspath(default_work) else None,
+                           log=lambda m: print(f"  {m}", file=sys.stderr))
+        except OSError as e:  # a read-only or full disk must not stop `cpr tools` or a review; the next run retries
+            print(f"  layout: migration failed, continuing: {e}", file=sys.stderr)
     return args.func(args)

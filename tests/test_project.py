@@ -208,6 +208,53 @@ class Layout(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(reports, "5201", "index.html")))
             self.assertTrue(any("already exists" in m for m in logs))
 
+    def test_migrate_replaces_an_older_report_with_a_newer_legacy_one(self):
+        """A report rendered on main after the migration lands at reports/<N>/; the newer one is published."""
+        with tempfile.TemporaryDirectory() as d:
+            work, reports = os.path.join(d, ".work"), os.path.join(d, "reports")
+            self.legacy(work, reports)
+            new = os.path.join(reports, "cassandra", "5201", "index.html")
+            os.makedirs(os.path.dirname(new))
+            with open(new, "w") as f:
+                f.write("older")
+            os.utime(new, (1000, 1000))
+            layout.migrate(work, reports, log=lambda m: None)
+            self.assertEqual(os.path.getsize(new), 0)  # the legacy (empty, newer) file
+            self.assertFalse(os.path.exists(os.path.join(reports, "5201")))
+
+    def test_migrate_keeps_a_newer_report_over_an_older_legacy_one(self):
+        with tempfile.TemporaryDirectory() as d:
+            work, reports = os.path.join(d, ".work"), os.path.join(d, "reports")
+            self.legacy(work, reports)
+            os.utime(os.path.join(reports, "5201", "index.html"), (1000, 1000))
+            new = os.path.join(reports, "cassandra", "5201", "index.html")
+            os.makedirs(os.path.dirname(new))
+            with open(new, "w") as f:
+                f.write("newer")
+            layout.migrate(work, reports, log=lambda m: None)
+            self.assertEqual(os.path.getsize(new), 5)
+
+    def test_migrate_retries_a_classpath_rewrite_that_failed_after_the_rename(self):
+        with tempfile.TemporaryDirectory() as d:
+            work = os.path.join(d, ".work")
+            self.legacy(work, os.path.join(d, "reports"))
+            with mock.patch.object(layout, "_rewrite_classpaths", side_effect=OSError("disk full")):
+                with self.assertRaises(OSError):
+                    layout.migrate(work, None, log=lambda m: None)
+            layout.migrate(work, None, log=lambda m: None)
+            from cpr.staticanalysis import auxpath
+            cp, note = auxpath.resolve(work, "cassandra", 5201, SHA)
+            self.assertIn("with type info", note)
+
+    def test_a_failing_migration_does_not_stop_the_command(self):
+        from cpr import cli
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch.object(layout, "migrate", side_effect=OSError("read-only")), \
+                 mock.patch.object(cli, "cmd_tools", return_value=0) as cmd:
+                tools_args = ["tools", "install", "--work-dir", d]
+                self.assertEqual(cli.main(tools_args), 0)
+            cmd.assert_called_once()
+
     def test_migrate_leaves_reports_alone_without_a_reports_dir(self):
         with tempfile.TemporaryDirectory() as d:
             work, reports = os.path.join(d, ".work"), os.path.join(d, "reports")

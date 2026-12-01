@@ -107,7 +107,7 @@ def redirect_html(target):
 def migrate(site_dir, log=lambda m: None):
     """Move pre-project Cassandra reports from pr/<N>/ to cassandra/pr/<N>/ and leave a redirect. Idempotent.
 
-    A report already at the new place is kept when it is at least as rich (`replaces`). Returns the numbers moved.
+    A report already at the new place is kept when it is at least as rich (`replaces`) or newer (`generated_at`). Returns the numbers moved.
     """
     moved = []
     for path in sorted(glob.glob(os.path.join(site_dir, "pr", "*", "index.html"))):
@@ -123,8 +123,13 @@ def migrate(site_dir, log=lambda m: None):
         if model_slug(model) != project_mod.DEFAULT:
             continue
         dest = report_path(site_dir, project_mod.DEFAULT, number)
-        current = read_model(dest) if os.path.exists(dest) else None
-        if replaces(current, model):
+        try:
+            current = read_model(dest) if os.path.exists(dest) else None
+        except (OSError, ValueError):
+            current = None  # unreadable: the legacy report replaces it
+        # A different head always "replaces", so an older report written by a pre-PR checkout is compared by date.
+        older = current is not None and (model.get("generated_at") or "") < (current.get("generated_at") or "")
+        if replaces(current, model) and not older:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             shutil.copyfile(path, dest)
         with open(path, "w") as f:

@@ -42,12 +42,14 @@ class Site(unittest.TestCase):
             self.assertEqual(site.read_model(path)["pr"]["number"], 5198)
 
 
-def make_report(path, head=None, review=False, build=False, number=5198):
+def make_report(path, head=None, review=False, build=False, number=5198, generated=None):
     b = bundle()
     b["pr"]["number"] = number
     if head:
         b["pr"]["head_sha"] = head
     m = model.build(b, checks.run_all(b), triage(b), render.load_docs(), diffview.unavailable("x"))
+    if generated:
+        m["generated_at"] = generated
     if review:
         m["review"] = {"status": "ran", "complete": True, "lenses": [], "counts": {}}
     if build:
@@ -213,6 +215,29 @@ class Merge(unittest.TestCase):
         self.legacy(5000)
         self.assertEqual(site.migrate(self.site), [5000])
         self.assertEqual(self.published(5000)["review"]["status"], "ran")
+
+    def test_migration_does_not_let_an_older_legacy_report_replace_a_newer_one(self):
+        self.put(5000, head="b" * 40, generated="2026-11-20 10:00 UTC")
+        self.legacy(5000, head="a" * 40, generated="2026-11-01 10:00 UTC")  # a pre-PR publish of an older run
+        site.migrate(self.site)
+        self.assertEqual(self.published(5000)["pr"]["head_sha"], "b" * 40)
+        with open(os.path.join(self.site, "pr", "5000", "index.html")) as f:
+            self.assertIn("cassandra/pr/5000/", f.read())  # still turned back into a redirect
+
+    def test_migration_moves_a_newer_legacy_report_of_another_head(self):
+        self.put(5000, head="b" * 40, generated="2026-11-01 10:00 UTC")
+        self.legacy(5000, head="a" * 40, generated="2026-11-20 10:00 UTC")
+        site.migrate(self.site)
+        self.assertEqual(self.published(5000)["pr"]["head_sha"], "a" * 40)
+
+    def test_a_corrupt_published_report_does_not_abort_the_migration(self):
+        self.put(5000)
+        with open(site.report_path(self.site, "cassandra", 5000), "w") as f:
+            f.write('<script id="report-model">window.REPORT_MODEL = {broken;</script>')
+        self.legacy(5000)
+        self.legacy(5001)
+        self.assertEqual(site.migrate(self.site), [5000, 5001])
+        self.assertEqual(self.published(5000)["pr"]["number"], 5000)
 
     def put(self, number=5198, **kw):
         make_report(site.report_path(self.site, "cassandra", number), number=number, **kw)
