@@ -210,9 +210,25 @@ class Workflow(unittest.TestCase):
         self.assertIn("GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}", self.text)
         self.assertNotIn("secrets.", self.text.replace("secrets.GITHUB_TOKEN", ""))
         self.assertIn("github-actions[bot]", self.text)
-        self.assertIn("git push origin HEAD:gh-pages", self.text)
+        self.assertIn("git -C site push origin HEAD:gh-pages", self.text)
         self.assertIn("bin/cpr poll --run --site site", self.text)
         self.assertNotIn("cpr build", self.text)
+
+    def test_each_project_is_published_before_the_next_starts(self):
+        """One slow project must not cost the others' refreshes: a job timeout skips every later step."""
+        m = re.search(r"for project in ([\w ]+); do\n(.*?)\n\s+done", self.text, re.S)
+        self.assertEqual(m.group(1).split(), ["cassandra", "sidecar", "analytics"])
+        body = m.group(2)
+        self.assertRegex(body, r"timeout \d+m bin/cpr poll --run --site site --project \"\$project\" --limit")
+        self.assertLess(body.index("bin/cpr poll"), body.index("push origin HEAD:gh-pages"))
+        self.assertEqual(self.text.count("push origin HEAD:gh-pages"), 1)  # no second, unreachable publish step
+
+    def test_default_limit_fits_the_job(self):
+        self.assertEqual(re.findall(r'default: "(\d+)"', self.text), ["10"])
+        self.assertIn("|| '10'", self.text)
+
+    def test_a_timed_out_project_still_gets_its_index_rebuilt(self):
+        self.assertIn("site.rebuild_index('site')", self.text)
 
 
 if __name__ == "__main__":

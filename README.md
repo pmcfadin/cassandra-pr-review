@@ -92,7 +92,7 @@ checkout's `origin` (set `CPR_PAGES_BASE` to the site root to override).
 `.github/workflows/poll.yml` runs every six hours (and on manual dispatch, with a `limit` input). It
 lists the open PRs of apache/cassandra, apache/cassandra-sidecar and apache/cassandra-analytics, picks
 those with no published report or a new head (newest first; drafts untouched for 30 days are skipped;
-25 per project per run), runs the cheap pipeline for each (requirement
+10 per project per run, each project published as it finishes), runs the cheap pipeline for each (requirement
 checks, triage, static analysis, context, lab plan), and pushes the result to `gh-pages` with the
 default `GITHUB_TOKEN`. It runs no AI code review and no builds and posts no comments, so those
 sections read "not run" for a PR until you run `/review-pr` and `cpr build` and publish. A published

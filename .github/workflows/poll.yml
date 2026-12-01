@@ -11,7 +11,7 @@ on:
       limit:
         description: "Most PRs to refresh in this run, per project"
         required: false
-        default: "25"
+        default: "10"
 
 permissions:
   contents: write
@@ -79,21 +79,26 @@ jobs:
       - name: Install analysis tools
         run: bin/cpr tools install
 
-      - name: Refresh reports
+      # One project at a time, published as soon as it is done: a timeout of the job skips every later step, so a
+      # slow project (a cold clone and PMD baseline) must not cost the refreshes already made for the others.
+      - name: Refresh reports and publish, project by project
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          LIMIT: ${{ github.event.inputs.limit || '25' }}
-        run: bin/cpr poll --run --site site --limit "$LIMIT"
-
-      - name: Publish to gh-pages
-        working-directory: site
+          LIMIT: ${{ github.event.inputs.limit || '10' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "site unchanged"
-            exit 0
-          fi
-          git commit -m "Refresh PR review reports"
-          git push origin HEAD:gh-pages
+          for project in cassandra sidecar analytics; do
+            if ! timeout 35m bin/cpr poll --run --site site --project "$project" --limit "$LIMIT"; then
+              echo "::warning::refresh of $project stopped early; publishing what finished"
+              # the index is rebuilt at the end of a normal run only; the reports merged so far are already in site/
+              python3 -c "from cpr import site; site.rebuild_index('site')"
+            fi
+            git -C site add -A
+            if git -C site diff --cached --quiet; then
+              echo "$project: site unchanged"
+            else
+              git -C site commit -m "Refresh $project PR review reports"
+              git -C site push origin HEAD:gh-pages
+            fi
+          done
