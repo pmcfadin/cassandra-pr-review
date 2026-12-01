@@ -76,6 +76,21 @@ class GitHubCi(unittest.TestCase):
         r = results(with_runs(sidecar_bundle(), []))
         self.assertEqual(r["ci.evidence"]["status"], "fail")
 
+    def test_queued_workflow_run_without_jobs_is_waiting_not_missing(self):
+        for status in ("queued", "waiting", "in_progress"):
+            wf = [{"name": "CI", "status": status, "conclusion": None, "url": "https://github.com/x/run"}]
+            r = results(with_runs(sidecar_bundle(), [], wf))["ci.evidence"]
+            self.assertEqual(r["status"], "unknown", status)
+            self.assertIn("queued or starting", r["summary"])
+            self.assertNotIn("Push to the PR branch", r["action"] or "")
+
+    def test_workflow_that_failed_to_start_is_a_failure(self):
+        wf = [{"name": "CI", "status": "completed", "conclusion": "startup_failure", "url": "https://github.com/x/run"}]
+        r = results(with_runs(sidecar_bundle(), [], wf))["ci.evidence"]
+        self.assertEqual(r["status"], "fail")
+        self.assertIn("failed to start", r["summary"])
+        self.assertIn("CI: startup_failure", " ".join(e["text"] for e in r["evidence"]))
+
     def test_running_and_failed(self):
         r = results(with_runs(sidecar_bundle(), [run_("unit"), run_("it", status="in_progress")]))
         self.assertEqual(r["ci.evidence"]["status"], "unknown")

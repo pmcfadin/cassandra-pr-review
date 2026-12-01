@@ -84,9 +84,17 @@ def _github_evidence(gh, ctx):
             return Result("unknown", "CI is waiting for a maintainer to approve the workflow runs",
                           [ev(f"{w.get('name')}: approval required", w.get("url")) for w in waiting],
                           action="A committer approves the workflow runs on the PR (Checks tab) after reading the change.")
-        return Result("fail", f"CI not yet run on the head `{head}`",
-                      [ev(f"{w.get('name')}: {w.get('conclusion') or w.get('status')}", w.get("url"))
-                       for w in gh.get("workflow_runs") or []],
+        runs = gh.get("workflow_runs") or []
+        rows = [ev(f"{w.get('name')}: {w.get('conclusion') or w.get('status')}", w.get("url")) for w in runs]
+        failed = [w for w in runs if w.get("conclusion") == "startup_failure"]
+        if failed:
+            return Result("fail", f"CI failed to start on the head `{head}`", rows,
+                          action="Open the workflow run (Actions tab) to see why it did not start, then push a fix or "
+                                 "re-run it.")
+        if any(w.get("status") in ("queued", "waiting", "in_progress", "pending", "requested") for w in runs):
+            return Result("unknown", f"CI is queued or starting on `{head}`: no checks have reported yet", rows,
+                          action="Wait for the workflow to start; a run can be held for a runner or a concurrency group.")
+        return Result("fail", f"CI not yet run on the head `{head}`", rows,
                       action="Push to the PR branch to trigger CI, or ask a committer to re-run the workflows.")
     rows = [ev(f"{c['completed']} of {c['total']} checks completed: {c['passed']} passed, {c['failed']} failed, "
                f"{c['skipped']} skipped, {c['cancelled']} cancelled")]
