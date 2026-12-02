@@ -127,7 +127,7 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">738</span> Cassandra</a><a class="stat" href="#p-sidecar"><span class="count">10</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
     <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">738 reports</span>
@@ -4578,6 +4578,76 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-na">Draft</span><span class="count must">2 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 482 lines in 14 files</span></div>
         <div class="sub">smiklosovic into <code>trunk</code> · no ticket ·
           <a href="https://github.com/apache/cassandra/pull/5238">GitHub PR</a> · Updated 2026-10-08</div>
+      </li>
+      </ul>
+    </section>
+  </section>
+  <section class="project" id="p-sidecar" aria-labelledby="h-p-sidecar">
+    <div class="project-head"><h2 id="h-p-sidecar">Cassandra Sidecar</h2><span class="count">10 reports</span>
+      <a href="https://github.com/apache/cassandra-sidecar/pulls">Open PRs on GitHub</a></div>
+    <nav class="stats" aria-label="Cassandra Sidecar groups"><a class="stat" href="#g-sidecar-contributor"><span class="count">10</span> Waiting on the contributor</a></nav>
+    <section class="card group" id="g-sidecar-contributor" aria-labelledby="h-g-sidecar-contributor">
+      <div class="group-head"><h3 id="h-g-sidecar-contributor">Waiting on the contributor</h3><span class="count">10</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <ul>
+      <li class="item" data-project="sidecar" data-pr="393">
+        <a class="main" href="sidecar/pr/393/"><span class="num">#393</span><span class="title">CASSSIDECAR-504 Fix RestoreJobConfigurationImpl bypasses validation</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">3 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 404 lines in 8 files</span></div>
+        <div class="sub">worryg0d into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-504">CASSSIDECAR-504</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/393">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="378">
+        <a class="main" href="sidecar/pr/378/"><span class="num">#378</span><span class="title">CASSSIDECAR-434: Add failure policy handling for ConfigurationProvider unavailability</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 1168 lines in 8 files</span></div>
+        <div class="sub">pauloricardomg into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-434">CASSSIDECAR-434</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/378">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="399">
+        <a class="main" href="sidecar/pr/399/"><span class="num">#399</span><span class="title">CASSSIDECAR-444: Report witness replicas in the token range replicas …</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 860 lines in 8 files</span></div>
+        <div class="sub">mansikhara into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-444">CASSSIDECAR-444</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/399">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="395">
+        <a class="main" href="sidecar/pr/395/"><span class="num">#395</span><span class="title">CASSSIDECAR-418: RangeManager &quot;localDC is unavailable&quot; very early upon Sidecar startup</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 65 lines in 3 files</span></div>
+        <div class="sub">arvindKandpal-ksolves into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-418">CASSSIDECAR-418</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/395">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="380">
+        <a class="main" href="sidecar/pr/380/"><span class="num">#380</span><span class="title">CASSSIDECAR-495: Report each instance&#x27;s own Sidecar instance id in th…</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 483 lines in 11 files</span></div>
+        <div class="sub">bianca-stanciu29 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-495">CASSSIDECAR-495</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/380">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="379">
+        <a class="main" href="sidecar/pr/379/"><span class="num">#379</span><span class="title">CASSSIDECAR-494: Support Apache Cassandra 6.0</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 1075 lines in 36 files</span></div>
+        <div class="sub">michaelsembwever into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-494">CASSSIDECAR-494</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/379">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="403">
+        <a class="main" href="sidecar/pr/403/"><span class="num">#403</span><span class="title">Add Direct I/O streaming for live migration file downloads</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 1820 lines in 11 files</span></div>
+        <div class="sub">nvharikrishna into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-516">CASSSIDECAR-516</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/403">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="402">
+        <a class="main" href="sidecar/pr/402/"><span class="num">#402</span><span class="title">CASSSIDECAR-515: Fix Live Migration list instance files endpoint hanging on invalid exclusion patterns</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 121 lines in 5 files</span></div>
+        <div class="sub">nvharikrishna into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-515">CASSSIDECAR-515</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/402">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="404">
+        <a class="main" href="sidecar/pr/404/"><span class="num">#404</span><span class="title">CASSSIDECAR-TBD: Prevent path traversal via restore slice storage key</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 67 lines in 4 files</span></div>
+        <div class="sub">yifan-c into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/404">GitHub PR</a> · Updated 2026-12-02</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="401">
+        <a class="main" href="sidecar/pr/401/"><span class="num">#401</span><span class="title">CASSSIDECAR-514: Add a per-node restart job and a replica-aware ring health check</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 1796 lines in 13 files</span></div>
+        <div class="sub">andresbeckruiz into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-514">CASSSIDECAR-514</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/401">GitHub PR</a> · Updated 2026-12-02</div>
       </li>
       </ul>
     </section>
