@@ -127,7 +127,7 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">745</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">10</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">10</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">745</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">10</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">19</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
     <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">745 reports</span>
@@ -4705,12 +4705,72 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     </section>
   </section>
   <section class="project" id="p-sidecar" aria-labelledby="h-p-sidecar">
-    <div class="project-head"><h2 id="h-p-sidecar">Cassandra Sidecar</h2><span class="count">10 reports</span>
+    <div class="project-head"><h2 id="h-p-sidecar">Cassandra Sidecar</h2><span class="count">19 reports</span>
       <a href="https://github.com/apache/cassandra-sidecar/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra Sidecar groups"><a class="stat" href="#g-sidecar-contributor"><span class="count">10</span> Waiting on the contributor</a></nav>
+    <nav class="stats" aria-label="Cassandra Sidecar groups"><a class="stat" href="#g-sidecar-contributor"><span class="count">19</span> Waiting on the contributor</a></nav>
     <section class="card group" id="g-sidecar-contributor" aria-labelledby="h-g-sidecar-contributor">
-      <div class="group-head"><h3 id="h-g-sidecar-contributor">Waiting on the contributor</h3><span class="count">10</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-sidecar-contributor">Waiting on the contributor</h3><span class="count">19</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="sidecar" data-pr="289">
+        <a class="main" href="sidecar/pr/289/"><span class="num">#289</span><span class="title">chore(deps): bump org.mockito:mockito-core from 4.10.0 to 5.20.0</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 22 lines in 6 files</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/289">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="399">
+        <a class="main" href="sidecar/pr/399/"><span class="num">#399</span><span class="title">CASSSIDECAR-444: Report witness replicas in the token range replicas …</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 1323 lines in 10 files</span></div>
+        <div class="sub">mansikhara into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-444">CASSSIDECAR-444</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/399">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="372">
+        <a class="main" href="sidecar/pr/372/"><span class="num">#372</span><span class="title">CASSSIDECAR-486: Prefer exact-range CDC checkpoint on load to avoid restart rewind</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 68 lines in 3 files</span></div>
+        <div class="sub">Klose6 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-486">CASSSIDECAR-486</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/372">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="371">
+        <a class="main" href="sidecar/pr/371/"><span class="num">#371</span><span class="title">CASSSIDECAR-484: Fix the spurious oldest segment age in CdcRawDirectorySpaceCleaner</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 214 lines in 3 files</span></div>
+        <div class="sub">Klose6 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-484">CASSSIDECAR-484</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/371">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="302">
+        <a class="main" href="sidecar/pr/302/"><span class="num">#302</span><span class="title">chore(deps): bump actions/upload-artifact from 5 to 6</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 12 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/302">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="301">
+        <a class="main" href="sidecar/pr/301/"><span class="num">#301</span><span class="title">chore(deps): bump actions/cache from 4 to 5</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 2 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/301">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="300">
+        <a class="main" href="sidecar/pr/300/"><span class="num">#300</span><span class="title">chore(deps): bump actions/download-artifact from 5 to 7</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 8 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/300">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="292">
+        <a class="main" href="sidecar/pr/292/"><span class="num">#292</span><span class="title">chore(deps): bump actions/checkout from 5 to 6</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 10 lines in 2 files</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/292">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="290">
+        <a class="main" href="sidecar/pr/290/"><span class="num">#290</span><span class="title">chore(deps): bump org.mockito:mockito-inline from 4.10.0 to 5.2.0</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 18 lines in 5 files</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/290">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="405">
+        <a class="main" href="sidecar/pr/405/"><span class="num">#405</span><span class="title">CASSSIDECAR-487: Sidecar endpoint for nodetool upgradesstables</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 2503 lines in 29 files</span></div>
+        <div class="sub">QFREEE into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-487">CASSSIDECAR-487</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/405">GitHub PR</a> · Updated 2026-12-03</div>
+      </li>
       <li class="item" data-project="sidecar" data-pr="393">
         <a class="main" href="sidecar/pr/393/"><span class="num">#393</span><span class="title">CASSSIDECAR-504 Fix RestoreJobConfigurationImpl bypasses validation</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">3 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 404 lines in 8 files</span></div>
@@ -4722,12 +4782,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 1168 lines in 8 files</span></div>
         <div class="sub">pauloricardomg into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-434">CASSSIDECAR-434</a> ·
           <a href="https://github.com/apache/cassandra-sidecar/pull/378">GitHub PR</a> · Updated 2026-12-02</div>
-      </li>
-      <li class="item" data-project="sidecar" data-pr="399">
-        <a class="main" href="sidecar/pr/399/"><span class="num">#399</span><span class="title">CASSSIDECAR-444: Report witness replicas in the token range replicas …</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 860 lines in 8 files</span></div>
-        <div class="sub">mansikhara into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-444">CASSSIDECAR-444</a> ·
-          <a href="https://github.com/apache/cassandra-sidecar/pull/399">GitHub PR</a> · Updated 2026-12-02</div>
       </li>
       <li class="item" data-project="sidecar" data-pr="395">
         <a class="main" href="sidecar/pr/395/"><span class="num">#395</span><span class="title">CASSSIDECAR-418: RangeManager &quot;localDC is unavailable&quot; very early upon Sidecar startup</span></a>
