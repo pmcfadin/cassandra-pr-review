@@ -127,7 +127,7 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">754</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">28</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">32</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">754</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">30</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">32</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
     <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">754 reports</span>
@@ -4679,9 +4679,9 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     </section>
   </section>
   <section class="project" id="p-analytics" aria-labelledby="h-p-analytics">
-    <div class="project-head"><h2 id="h-p-analytics">Cassandra Analytics</h2><span class="count">28 reports</span>
+    <div class="project-head"><h2 id="h-p-analytics">Cassandra Analytics</h2><span class="count">30 reports</span>
       <a href="https://github.com/apache/cassandra-analytics/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra Analytics groups"><a class="stat" href="#g-analytics-ready"><span class="count">1</span> Ready for a committer</a><a class="stat" href="#g-analytics-reviewers"><span class="count">1</span> Waiting on reviewers</a><a class="stat" href="#g-analytics-contributor"><span class="count">25</span> Waiting on the contributor</a><a class="stat" href="#g-analytics-unknown"><span class="count">1</span> Cannot tell yet</a></nav>
+    <nav class="stats" aria-label="Cassandra Analytics groups"><a class="stat" href="#g-analytics-ready"><span class="count">1</span> Ready for a committer</a><a class="stat" href="#g-analytics-reviewers"><span class="count">1</span> Waiting on reviewers</a><a class="stat" href="#g-analytics-contributor"><span class="count">27</span> Waiting on the contributor</a><a class="stat" href="#g-analytics-unknown"><span class="count">1</span> Cannot tell yet</a></nav>
     <section class="card group" id="g-analytics-ready" aria-labelledby="h-g-analytics-ready">
       <div class="group-head"><h3 id="h-g-analytics-ready">Ready for a committer</h3><span class="count">1</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -4700,13 +4700,31 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <a class="main" href="analytics/pr/257/"><span class="num">#257</span><span class="title">CASSANALYTICS-164: Add witness replica support to the bulk reader</span></a>
         <div class="meta"><span class="chip s-should">Not reviewed yet</span><span class="acts">Next: <b>Reviewers</b></span><span class="effort">Review effort: Large · 1252 lines in 12 files</span></div>
         <div class="sub">mansikhara into <code>mutation-tracking-support</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-164">CASSANALYTICS-164</a> ·
-          <a href="https://github.com/apache/cassandra-analytics/pull/257">GitHub PR</a> · Updated 2026-12-03</div>
+          <a href="https://github.com/apache/cassandra-analytics/pull/257">GitHub PR</a> · Updated 2026-12-04</div>
       </li>
       </ul>
     </section>
     <section class="card group" id="g-analytics-contributor" aria-labelledby="h-g-analytics-contributor">
-      <div class="group-head"><h3 id="h-g-analytics-contributor">Waiting on the contributor</h3><span class="count">25</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-analytics-contributor">Waiting on the contributor</h3><span class="count">27</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="analytics" data-pr="51">
+        <a class="main" href="analytics/pr/51/"><span class="num">#51</span><span class="title">Cassandra 19480 Additional task execution specific instrumentation of job stats</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 485 lines in 8 files</span></div>
+        <div class="sub">arjunashok into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/51">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="251">
+        <a class="main" href="analytics/pr/251/"><span class="num">#251</span><span class="title">CASSANALYTICS-161: Add TrackedStreamSession to bulk write only to coordinator node for tracked tables</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 884 lines in 17 files</span></div>
+        <div class="sub">sarankk into <code>mutation-tracking-support</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-161">CASSANALYTICS-161</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/251">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="82">
+        <a class="main" href="analytics/pr/82/"><span class="num">#82</span><span class="title">CASSANDRA-19917: Improve build-dependencies.sh script to set CASSANDRA_USE_JDK11 if an…</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 8 lines in 1 file</span></div>
+        <div class="sub">jberragan into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/82">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
       <li class="item" data-project="analytics" data-pr="120">
         <a class="main" href="analytics/pr/120/"><span class="num">#120</span><span class="title">CASSANALYTICS-32 expose number of rows which violated constraints to JobStats</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 86 lines in 14 files</span></div>
@@ -4826,12 +4844,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 7930 lines in 68 files</span></div>
         <div class="sub">lukasz-antoniak into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-199">CASSANALYTICS-199</a> ·
           <a href="https://github.com/apache/cassandra-analytics/pull/254">GitHub PR</a> · Updated 2026-12-02</div>
-      </li>
-      <li class="item" data-project="analytics" data-pr="251">
-        <a class="main" href="analytics/pr/251/"><span class="num">#251</span><span class="title">CASSANALYTICS-161: Add TrackedStreamSession to bulk write only to coordinator node for tracked tables</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 889 lines in 17 files</span></div>
-        <div class="sub">sarankk into <code>mutation-tracking-support</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-161">CASSANALYTICS-161</a> ·
-          <a href="https://github.com/apache/cassandra-analytics/pull/251">GitHub PR</a> · Updated 2026-12-02</div>
       </li>
       <li class="item" data-project="analytics" data-pr="264">
         <a class="main" href="analytics/pr/264/"><span class="num">#264</span><span class="title">CASSANALYTICS-222 Size Bloom filters by partition count</span></a>
