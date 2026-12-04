@@ -127,7 +127,7 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">751</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">18</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">19</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">751</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">18</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">29</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
     <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">751 reports</span>
@@ -4794,12 +4794,72 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     </section>
   </section>
   <section class="project" id="p-sidecar" aria-labelledby="h-p-sidecar">
-    <div class="project-head"><h2 id="h-p-sidecar">Cassandra Sidecar</h2><span class="count">19 reports</span>
+    <div class="project-head"><h2 id="h-p-sidecar">Cassandra Sidecar</h2><span class="count">29 reports</span>
       <a href="https://github.com/apache/cassandra-sidecar/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra Sidecar groups"><a class="stat" href="#g-sidecar-contributor"><span class="count">19</span> Waiting on the contributor</a></nav>
+    <nav class="stats" aria-label="Cassandra Sidecar groups"><a class="stat" href="#g-sidecar-contributor"><span class="count">29</span> Waiting on the contributor</a></nav>
     <section class="card group" id="g-sidecar-contributor" aria-labelledby="h-g-sidecar-contributor">
-      <div class="group-head"><h3 id="h-g-sidecar-contributor">Waiting on the contributor</h3><span class="count">19</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-sidecar-contributor">Waiting on the contributor</h3><span class="count">29</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="sidecar" data-pr="250">
+        <a class="main" href="sidecar/pr/250/"><span class="num">#250</span><span class="title">CASSSIDECAR-331: NullPointerException When Authentication Is Enabled but sidecar_internal Schema Is Disabled</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 200 lines in 8 files</span></div>
+        <div class="sub">sarankk into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-331">CASSSIDECAR-331</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/250">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="281">
+        <a class="main" href="sidecar/pr/281/"><span class="num">#281</span><span class="title">chore(deps): bump io.acryl:datahub-client from 0.15.0-3 to 15.0.4</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 2 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/281">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="266">
+        <a class="main" href="sidecar/pr/266/"><span class="num">#266</span><span class="title">CASSSIDECAR-343: Sidecar endpoint for flushing a node</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 2961 lines in 23 files</span></div>
+        <div class="sub">sklaha into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSSIDECAR-343">CASSSIDECAR-343</a> ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/266">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="288">
+        <a class="main" href="sidecar/pr/288/"><span class="num">#288</span><span class="title">chore(deps): bump com.github.spotbugs from 6.0.20 to 6.4.5</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 2 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/288">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="287">
+        <a class="main" href="sidecar/pr/287/"><span class="num">#287</span><span class="title">chore(deps): bump com.gradleup.shadow from 8.3.0 to 9.2.2</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 2 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/287">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="286">
+        <a class="main" href="sidecar/pr/286/"><span class="num">#286</span><span class="title">chore(deps): bump org.javassist:javassist from 3.28.0-GA to 3.30.2-GA</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 2 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/286">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="285">
+        <a class="main" href="sidecar/pr/285/"><span class="num">#285</span><span class="title">chore(deps): bump com.netflix.nebula.ospackage-application from 11.10.0 to 12.1.1</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 2 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/285">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="284">
+        <a class="main" href="sidecar/pr/284/"><span class="num">#284</span><span class="title">chore(deps): bump com.google.guava:guava-testlib from 32.0.0-jre to 33.5.0-jre</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 2 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/284">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="283">
+        <a class="main" href="sidecar/pr/283/"><span class="num">#283</span><span class="title">chore(deps): bump com.google.guava:guava from 27.0.1-jre to 33.5.0-jre</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 4 lines in 2 files</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/283">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="sidecar" data-pr="282">
+        <a class="main" href="sidecar/pr/282/"><span class="num">#282</span><span class="title">chore(deps): bump org.apache.logging.log4j:log4j-api from 2.20.0 to 2.25.2</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 6 lines in 1 file</span></div>
+        <div class="sub">dependabot[bot] into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra-sidecar/pull/282">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
       <li class="item" data-project="sidecar" data-pr="289">
         <a class="main" href="sidecar/pr/289/"><span class="num">#289</span><span class="title">chore(deps): bump org.mockito:mockito-core from 4.10.0 to 5.20.0</span></a>
         <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 22 lines in 6 files</span></div>
