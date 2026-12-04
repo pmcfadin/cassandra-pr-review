@@ -127,7 +127,7 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">751</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">18</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">29</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">751</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">28</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">29</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
     <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">751 reports</span>
@@ -4661,9 +4661,9 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     </section>
   </section>
   <section class="project" id="p-analytics" aria-labelledby="h-p-analytics">
-    <div class="project-head"><h2 id="h-p-analytics">Cassandra Analytics</h2><span class="count">18 reports</span>
+    <div class="project-head"><h2 id="h-p-analytics">Cassandra Analytics</h2><span class="count">28 reports</span>
       <a href="https://github.com/apache/cassandra-analytics/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra Analytics groups"><a class="stat" href="#g-analytics-ready"><span class="count">1</span> Ready for a committer</a><a class="stat" href="#g-analytics-reviewers"><span class="count">1</span> Waiting on reviewers</a><a class="stat" href="#g-analytics-contributor"><span class="count">15</span> Waiting on the contributor</a><a class="stat" href="#g-analytics-unknown"><span class="count">1</span> Cannot tell yet</a></nav>
+    <nav class="stats" aria-label="Cassandra Analytics groups"><a class="stat" href="#g-analytics-ready"><span class="count">1</span> Ready for a committer</a><a class="stat" href="#g-analytics-reviewers"><span class="count">1</span> Waiting on reviewers</a><a class="stat" href="#g-analytics-contributor"><span class="count">25</span> Waiting on the contributor</a><a class="stat" href="#g-analytics-unknown"><span class="count">1</span> Cannot tell yet</a></nav>
     <section class="card group" id="g-analytics-ready" aria-labelledby="h-g-analytics-ready">
       <div class="group-head"><h3 id="h-g-analytics-ready">Ready for a committer</h3><span class="count">1</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -4687,8 +4687,68 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-analytics-contributor" aria-labelledby="h-g-analytics-contributor">
-      <div class="group-head"><h3 id="h-g-analytics-contributor">Waiting on the contributor</h3><span class="count">15</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-analytics-contributor">Waiting on the contributor</h3><span class="count">25</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="analytics" data-pr="120">
+        <a class="main" href="analytics/pr/120/"><span class="num">#120</span><span class="title">CASSANALYTICS-32 expose number of rows which violated constraints to JobStats</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 86 lines in 14 files</span></div>
+        <div class="sub">smiklosovic into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-32">CASSANALYTICS-32</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/120">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="95">
+        <a class="main" href="analytics/pr/95/"><span class="num">#95</span><span class="title">CASSANALYTICS-1: Integrate delta-coverage-plugin plugin</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 121 lines in 6 files</span></div>
+        <div class="sub">bbotella into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-1">CASSANALYTICS-1</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/95">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="160">
+        <a class="main" href="analytics/pr/160/"><span class="num">#160</span><span class="title">CASSANALYTICS-108: Fixing file descriptor leak after file streamed in Sidecar Client</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 219 lines in 5 files</span></div>
+        <div class="sub">shruti-p-s into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-108">CASSANALYTICS-108</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/160">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="149">
+        <a class="main" href="analytics/pr/149/"><span class="num">#149</span><span class="title">CASSANALYTICS-79: Make Token ranges calculation rack aware for spark.data.partitioner.CassandraRing</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 1221 lines in 9 files</span></div>
+        <div class="sub">sklaha into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-79">CASSANALYTICS-79</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/149">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="170">
+        <a class="main" href="analytics/pr/170/"><span class="num">#170</span><span class="title">CASSANALYTICS-1: Add Delta Coverage plugin</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 211 lines in 6 files</span></div>
+        <div class="sub">jmckenzie-dev into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-1">CASSANALYTICS-1</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/170">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="166">
+        <a class="main" href="analytics/pr/166/"><span class="num">#166</span><span class="title">CASSANALYTICS-115 SidecarCdcCommitLogSegment returning wrong size value</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 86 lines in 2 files</span></div>
+        <div class="sub">jyothsnakonisa into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-115">CASSANALYTICS-115</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/166">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="209">
+        <a class="main" href="analytics/pr/209/"><span class="num">#209</span><span class="title">CASSANALYTICS-52: Downgrade noisy TokenPartitioner partition/range maps to DEBUG</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 17 lines in 3 files</span></div>
+        <div class="sub">tejaslodayadd into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-52">CASSANALYTICS-52</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/209">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="216">
+        <a class="main" href="analytics/pr/216/"><span class="num">#216</span><span class="title">CASSANALYTICS-175: Exclude IP address from RingInstance equality so node replacement does not fail bulk write jobs</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 92 lines in 5 files</span></div>
+        <div class="sub">rustyrazorblade into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-175">CASSANALYTICS-175</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/216">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="185">
+        <a class="main" href="analytics/pr/185/"><span class="num">#185</span><span class="title">CASSANALYTICS-137: Add end to end test with BTI format sstable</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 72 lines in 3 files</span></div>
+        <div class="sub">yifan-c into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-137">CASSANALYTICS-137</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/185">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
+      <li class="item" data-project="analytics" data-pr="215">
+        <a class="main" href="analytics/pr/215/"><span class="num">#215</span><span class="title">CASSANALYTICS-172 : Integration tests for missing test scenarios</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 1091 lines in 10 files</span></div>
+        <div class="sub">skoppu22 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-172">CASSANALYTICS-172</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/215">GitHub PR</a> · Updated 2026-12-04</div>
+      </li>
       <li class="item" data-project="analytics" data-pr="138">
         <a class="main" href="analytics/pr/138/"><span class="num">#138</span><span class="title">CASSANALYTICS-87: Fix LEAK DETECTED errors during bulk read</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 868 lines in 22 files</span></div>
