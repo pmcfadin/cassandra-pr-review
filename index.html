@@ -127,12 +127,12 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">754</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">30</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">32</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">756</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">30</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">32</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
-    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">754 reports</span>
+    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">756 reports</span>
       <a href="https://github.com/apache/cassandra/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">720</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">26</span> Drafts</a></nav>
+    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">722</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">26</span> Drafts</a></nav>
     <section class="card group" id="g-cassandra-ready" aria-labelledby="h-g-cassandra-ready">
       <div class="group-head"><h3 id="h-g-cassandra-ready">Ready for a committer</h3><span class="count">6</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -175,8 +175,20 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-cassandra-contributor" aria-labelledby="h-g-cassandra-contributor">
-      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">720</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">722</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="cassandra" data-pr="5469">
+        <a class="main" href="cassandra/pr/5469/"><span class="num">#5469</span><span class="title">CEP-64 Proxy Execution Support - Core Functionality</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 1426 lines in 29 files</span></div>
+        <div class="sub">aparna0522 into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra/pull/5469">GitHub PR</a> · Updated 2026-12-05</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5470">
+        <a class="main" href="cassandra/pr/5470/"><span class="num">#5470</span><span class="title">Do not abort the Ref strong-reference leak detector on unreadable fields</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 85 lines in 2 files</span></div>
+        <div class="sub">frankgh into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21880">CASSANDRA-21880</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5470">GitHub PR</a> · Updated 2026-12-05</div>
+      </li>
       <li class="item" data-project="cassandra" data-pr="5460">
         <a class="main" href="cassandra/pr/5460/"><span class="num">#5460</span><span class="title">Retry auto-repair history writes that a later cycle will not reissue</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 324 lines in 4 files</span></div>
