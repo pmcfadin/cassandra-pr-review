@@ -127,12 +127,12 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">757</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">30</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">32</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">759</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">30</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">32</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
-    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">757 reports</span>
+    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">759 reports</span>
       <a href="https://github.com/apache/cassandra/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">723</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">26</span> Drafts</a></nav>
+    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">725</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">26</span> Drafts</a></nav>
     <section class="card group" id="g-cassandra-ready" aria-labelledby="h-g-cassandra-ready">
       <div class="group-head"><h3 id="h-g-cassandra-ready">Ready for a committer</h3><span class="count">6</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -175,8 +175,32 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-cassandra-contributor" aria-labelledby="h-g-cassandra-contributor">
-      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">723</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">725</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="cassandra" data-pr="5472">
+        <a class="main" href="cassandra/pr/5472/"><span class="num">#5472</span><span class="title">Merge target offsets in MutationTrackingSyncCoordinator#onSyncResponse</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 218 lines in 2 files</span></div>
+        <div class="sub">bdeggleston into <code>cep-45-mutation-tracking</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra/pull/5472">GitHub PR</a> · Updated 2026-12-08</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5181">
+        <a class="main" href="cassandra/pr/5181/"><span class="num">#5181</span><span class="title">CASSANDRA-21683 Reuse scratch key bytes in PartitionIndexBuilder</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 617 lines in 8 files</span></div>
+        <div class="sub">rustyrazorblade into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21683">CASSANDRA-21683</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5181">GitHub PR</a> · Updated 2026-12-08</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5154">
+        <a class="main" href="cassandra/pr/5154/"><span class="num">#5154</span><span class="title">21460 cursor bti</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 21985 lines in 108 files</span></div>
+        <div class="sub">rustyrazorblade into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21460">CASSANDRA-21460</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5154">GitHub PR</a> · Updated 2026-12-08</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5473">
+        <a class="main" href="cassandra/pr/5473/"><span class="num">#5473</span><span class="title">CASSANDRA-21191: [CEP-59] Implementation of In-Band Connection Draining (Graceful Disconnect)</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 2048 lines in 30 files</span></div>
+        <div class="sub">SiyaoIsHiding into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21191">CASSANDRA-21191</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5473">GitHub PR</a> · Updated 2026-12-08</div>
+      </li>
       <li class="item" data-project="cassandra" data-pr="5211">
         <a class="main" href="cassandra/pr/5211/"><span class="num">#5211</span><span class="title">CASSANDRA-21716 Accord can drop read results when using the IN clause</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 1209 lines in 33 files</span></div>
@@ -561,12 +585,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="sub">nivykani into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21887">CASSANDRA-21887</a> ·
           <a href="https://github.com/apache/cassandra/pull/5415">GitHub PR</a> · Updated 2026-11-17</div>
       </li>
-      <li class="item" data-project="cassandra" data-pr="5154">
-        <a class="main" href="cassandra/pr/5154/"><span class="num">#5154</span><span class="title">21460 cursor bti</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 16467 lines in 95 files</span></div>
-        <div class="sub">rustyrazorblade into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21460">CASSANDRA-21460</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5154">GitHub PR</a> · Updated 2026-11-16</div>
-      </li>
       <li class="item" data-project="cassandra" data-pr="5423">
         <a class="main" href="cassandra/pr/5423/"><span class="num">#5423</span><span class="title">CASSANDRA-20648: Warn for credentials of custom auth providers in insecure cqlshrc</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 98 lines in 2 files</span></div>
@@ -950,12 +968,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 4 lines in 2 files</span></div>
         <div class="sub">Suhel0328 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21776">CASSANDRA-21776</a> ·
           <a href="https://github.com/apache/cassandra/pull/5375">GitHub PR</a> · Updated 2026-11-05</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5181">
-        <a class="main" href="cassandra/pr/5181/"><span class="num">#5181</span><span class="title">CASSANDRA-21683 Reuse scratch key bytes in PartitionIndexBuilder</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 593 lines in 3 files</span></div>
-        <div class="sub">rustyrazorblade into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21683">CASSANDRA-21683</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5181">GitHub PR</a> · Updated 2026-11-04</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="5364">
         <a class="main" href="cassandra/pr/5364/"><span class="num">#5364</span><span class="title">CASSANDRA-21844: Fully off-heap trie memtable</span></a>
