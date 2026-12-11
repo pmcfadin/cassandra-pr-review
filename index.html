@@ -127,12 +127,12 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">776</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">31</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">33</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">785</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">31</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">33</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
-    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">776 reports</span>
+    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">785 reports</span>
       <a href="https://github.com/apache/cassandra/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">742</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">26</span> Drafts</a></nav>
+    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">6</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">749</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">28</span> Drafts</a></nav>
     <section class="card group" id="g-cassandra-ready" aria-labelledby="h-g-cassandra-ready">
       <div class="group-head"><h3 id="h-g-cassandra-ready">Ready for a committer</h3><span class="count">6</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -175,8 +175,56 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-cassandra-contributor" aria-labelledby="h-g-cassandra-contributor">
-      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">742</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">749</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="cassandra" data-pr="5491">
+        <a class="main" href="cassandra/pr/5491/"><span class="num">#5491</span><span class="title">CASSANDRA-21951: PQC support</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 2902 lines in 28 files</span></div>
+        <div class="sub">bbotella into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21951">CASSANDRA-21951</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5491">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5487">
+        <a class="main" href="cassandra/pr/5487/"><span class="num">#5487</span><span class="title">[CASSANDRA-21952-4.1] Fix repair Merkle trees collapsing to 2 leaves when repair_session_space is 2048 MiB or more</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 56 lines in 3 files</span></div>
+        <div class="sub">arnav-chakraborty into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21952">CASSANDRA-21952</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5487">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5492">
+        <a class="main" href="cassandra/pr/5492/"><span class="num">#5492</span><span class="title">CASSANDRA-21944: Tolerate commit log segments deleted during CDC replay</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 188 lines in 2 files</span></div>
+        <div class="sub">PCTEJA into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21944">CASSANDRA-21944</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5492">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5500">
+        <a class="main" href="cassandra/pr/5500/"><span class="num">#5500</span><span class="title">CASSANDRA-21925 (4.0): Clear references in pooled BTree.Updater on reset</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 36 lines in 3 files</span></div>
+        <div class="sub">Abhi-2526 into <code>cassandra-4.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21925">CASSANDRA-21925</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5500">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5501">
+        <a class="main" href="cassandra/pr/5501/"><span class="num">#5501</span><span class="title">CASSANDRA-21925 (4.1): Clear references in pooled BTree.Updater on reset</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 36 lines in 3 files</span></div>
+        <div class="sub">Abhi-2526 into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21925">CASSANDRA-21925</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5501">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5502">
+        <a class="main" href="cassandra/pr/5502/"><span class="num">#5502</span><span class="title">CASSANDRA-21925 (5.0): Clear references in pooled BTree.Updater on reset</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 36 lines in 3 files</span></div>
+        <div class="sub">Abhi-2526 into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21925">CASSANDRA-21925</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5502">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5503">
+        <a class="main" href="cassandra/pr/5503/"><span class="num">#5503</span><span class="title">CASSANDRA-21939; Make sure we use the same Locator when creating the maps and when que…</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 51 lines in 6 files</span></div>
+        <div class="sub">krummas into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21939">CASSANDRA-21939</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5503">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5463">
+        <a class="main" href="cassandra/pr/5463/"><span class="num">#5463</span><span class="title">CASSANDRA-21923 (5.0): Remove sstable files left by a stream written after its session was aborted</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 476 lines in 6 files</span></div>
+        <div class="sub">podile into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21923">CASSANDRA-21923</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5463">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
       <li class="item" data-project="cassandra" data-pr="5414">
         <a class="main" href="cassandra/pr/5414/"><span class="num">#5414</span><span class="title">CASSANDRA-21849: Add configurable outbound internode TCP connection rate limiter - 6.0</span></a>
         <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 730 lines in 17 files</span></div>
@@ -386,12 +434,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 323 lines in 4 files</span></div>
         <div class="sub">Runtian into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21931">CASSANDRA-21931</a> ·
           <a href="https://github.com/apache/cassandra/pull/5462">GitHub PR</a> · Updated 2026-12-04</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5463">
-        <a class="main" href="cassandra/pr/5463/"><span class="num">#5463</span><span class="title">CASSANDRA-21923 (5.0): Remove sstable files left by a stream written after its session was aborted</span></a>
-        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 390 lines in 6 files</span></div>
-        <div class="sub">podile into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21923">CASSANDRA-21923</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5463">GitHub PR</a> · Updated 2026-12-04</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="5453">
         <a class="main" href="cassandra/pr/5453/"><span class="num">#5453</span><span class="title">CASSANDRA-21926 Various fixes for local SAI query path post-filtering and SSTable reference bookkeeping</span></a>
@@ -4649,8 +4691,20 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-cassandra-draft" aria-labelledby="h-g-cassandra-draft">
-      <div class="group-head"><h3 id="h-g-cassandra-draft">Drafts</h3><span class="count">26</span><p class="hint">Early feedback only. Not a merge decision.</p></div>
+      <div class="group-head"><h3 id="h-g-cassandra-draft">Drafts</h3><span class="count">28</span><p class="hint">Early feedback only. Not a merge decision.</p></div>
       <ul>
+      <li class="item" data-project="cassandra" data-pr="5499">
+        <a class="main" href="cassandra/pr/5499/"><span class="num">#5499</span><span class="title">[CASSANDRA-20743-trunk] Fix speculative retry threshold growing when a replica is occasionally slow</span></a>
+        <div class="meta"><span class="chip s-na">Draft</span><span class="acts">Next: <b>Reviewers</b></span><span class="effort">Review effort: Medium · 337 lines in 8 files</span></div>
+        <div class="sub">mchernyakov into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-20743">CASSANDRA-20743</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5499">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5498">
+        <a class="main" href="cassandra/pr/5498/"><span class="num">#5498</span><span class="title">[CASSANDRA-21476-trunk] Fix race in CassandraRoleManager invalid role disconnect task</span></a>
+        <div class="meta"><span class="chip s-na">Draft</span><span class="acts">Next: <b>Committer</b></span><span class="effort">Review effort: Small · 120 lines in 2 files</span></div>
+        <div class="sub">mchernyakov into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21476">CASSANDRA-21476</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5498">GitHub PR</a> · Updated 2026-12-11</div>
+      </li>
       <li class="item" data-project="cassandra" data-pr="5428">
         <a class="main" href="cassandra/pr/5428/"><span class="num">#5428</span><span class="title">CASSANDRA-21893: PaxosState can fail to load a system.paxos row after the upgrade to 6.0 when the blob and its version column are rewritten for the same ballot (6.0)</span></a>
         <div class="meta"><span class="chip s-na">Draft</span><span class="acts">Next: <b>Reviewers</b></span><span class="effort">Review effort: Large · 1737 lines in 9 files</span></div>
