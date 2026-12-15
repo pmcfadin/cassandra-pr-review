@@ -127,7 +127,7 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">808</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">31</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">33</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">808</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">32</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">33</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
     <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">808 reports</span>
@@ -5003,9 +5003,9 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     </section>
   </section>
   <section class="project" id="p-analytics" aria-labelledby="h-p-analytics">
-    <div class="project-head"><h2 id="h-p-analytics">Cassandra Analytics</h2><span class="count">31 reports</span>
+    <div class="project-head"><h2 id="h-p-analytics">Cassandra Analytics</h2><span class="count">32 reports</span>
       <a href="https://github.com/apache/cassandra-analytics/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra Analytics groups"><a class="stat" href="#g-analytics-ready"><span class="count">1</span> Ready for a committer</a><a class="stat" href="#g-analytics-reviewers"><span class="count">1</span> Waiting on reviewers</a><a class="stat" href="#g-analytics-contributor"><span class="count">28</span> Waiting on the contributor</a><a class="stat" href="#g-analytics-unknown"><span class="count">1</span> Cannot tell yet</a></nav>
+    <nav class="stats" aria-label="Cassandra Analytics groups"><a class="stat" href="#g-analytics-ready"><span class="count">1</span> Ready for a committer</a><a class="stat" href="#g-analytics-reviewers"><span class="count">1</span> Waiting on reviewers</a><a class="stat" href="#g-analytics-contributor"><span class="count">29</span> Waiting on the contributor</a><a class="stat" href="#g-analytics-unknown"><span class="count">1</span> Cannot tell yet</a></nav>
     <section class="card group" id="g-analytics-ready" aria-labelledby="h-g-analytics-ready">
       <div class="group-head"><h3 id="h-g-analytics-ready">Ready for a committer</h3><span class="count">1</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -5029,8 +5029,14 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-analytics-contributor" aria-labelledby="h-g-analytics-contributor">
-      <div class="group-head"><h3 id="h-g-analytics-contributor">Waiting on the contributor</h3><span class="count">28</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-analytics-contributor">Waiting on the contributor</h3><span class="count">29</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="analytics" data-pr="268">
+        <a class="main" href="analytics/pr/268/"><span class="num">#268</span><span class="title">CASSANALYTICS-211: Make CqlUtils schema extraction quote-aware</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 251 lines in 3 files</span></div>
+        <div class="sub">lukasz-antoniak into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANALYTICS-211">CASSANALYTICS-211</a> ·
+          <a href="https://github.com/apache/cassandra-analytics/pull/268">GitHub PR</a> · Updated 2026-12-15</div>
+      </li>
       <li class="item" data-project="analytics" data-pr="251">
         <a class="main" href="analytics/pr/251/"><span class="num">#251</span><span class="title">CASSANALYTICS-161: Add TrackedStreamSession to bulk write only to coordinator node for tracked tables</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 894 lines in 16 files</span></div>
