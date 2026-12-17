@@ -127,12 +127,12 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">823</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">33</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">33</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">824</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">33</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">33</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
-    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">823 reports</span>
+    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">824 reports</span>
       <a href="https://github.com/apache/cassandra/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">7</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">787</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">27</span> Drafts</a></nav>
+    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">7</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">788</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">27</span> Drafts</a></nav>
     <section class="card group" id="g-cassandra-ready" aria-labelledby="h-g-cassandra-ready">
       <div class="group-head"><h3 id="h-g-cassandra-ready">Ready for a committer</h3><span class="count">7</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -181,8 +181,20 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-cassandra-contributor" aria-labelledby="h-g-cassandra-contributor">
-      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">787</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">788</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="cassandra" data-pr="5540">
+        <a class="main" href="cassandra/pr/5540/"><span class="num">#5540</span><span class="title">CASSANDRA-21986: Respect container CPU limits when setting GC threads in cassandra-env.sh</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 26 lines in 2 files</span></div>
+        <div class="sub">pauloricardomg into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21986">CASSANDRA-21986</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5540">GitHub PR</a> · Updated 2026-12-17</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5138">
+        <a class="main" href="cassandra/pr/5138/"><span class="num">#5138</span><span class="title">CASSANDRA-21654: Coordinator node experiences read failures on ungraceful shutdown of replica</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 777 lines in 16 files</span></div>
+        <div class="sub">isaacreath into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21654">CASSANDRA-21654</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5138">GitHub PR</a> · Updated 2026-12-17</div>
+      </li>
       <li class="item" data-project="cassandra" data-pr="5517">
         <a class="main" href="cassandra/pr/5517/"><span class="num">#5517</span><span class="title">CASSANDRA-21943; before 21585, recompute by calling findCounterLeaderReplica again - t…</span></a>
         <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 43 lines in 2 files</span></div>
@@ -2540,12 +2552,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 12 lines in 1 file</span></div>
         <div class="sub">ErickRamirezAU into <code>cassandra-4.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-16202">CASSANDRA-16202</a> ·
           <a href="https://github.com/apache/cassandra/pull/5259">GitHub PR</a> · Updated 2026-10-15</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5138">
-        <a class="main" href="cassandra/pr/5138/"><span class="num">#5138</span><span class="title">CASSANDRA-21654: Coordinator node experiences read failures on ungraceful shutdown of replica</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 686 lines in 15 files</span></div>
-        <div class="sub">isaacreath into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21654">CASSANDRA-21654</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5138">GitHub PR</a> · Updated 2026-10-15</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="5070">
         <a class="main" href="cassandra/pr/5070/"><span class="num">#5070</span><span class="title">CASSANDRA-21617: STCS min_sstable_size should accept data storage units</span></a>
