@@ -127,12 +127,12 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">825</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">33</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">33</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">827</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">33</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">33</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
-    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">825 reports</span>
+    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">827 reports</span>
       <a href="https://github.com/apache/cassandra/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">7</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">789</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">27</span> Drafts</a></nav>
+    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">7</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">791</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">27</span> Drafts</a></nav>
     <section class="card group" id="g-cassandra-ready" aria-labelledby="h-g-cassandra-ready">
       <div class="group-head"><h3 id="h-g-cassandra-ready">Ready for a committer</h3><span class="count">7</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -181,8 +181,68 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-cassandra-contributor" aria-labelledby="h-g-cassandra-contributor">
-      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">789</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">791</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="cassandra" data-pr="5542">
+        <a class="main" href="cassandra/pr/5542/"><span class="num">#5542</span><span class="title">CASSANDRA-21989 BigFormatPartitionWriter resizes addIndexBlock() by a fixed offset</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 2 lines in 1 file</span></div>
+        <div class="sub">alanwang67 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21989">CASSANDRA-21989</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5542">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5444">
+        <a class="main" href="cassandra/pr/5444/"><span class="num">#5444</span><span class="title">CASSANDRA-21913 Improvements to SSTable Import</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 746 lines in 24 files</span></div>
+        <div class="sub">alanwang67 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21913">CASSANDRA-21913</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5444">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5537">
+        <a class="main" href="cassandra/pr/5537/"><span class="num">#5537</span><span class="title">[CASSANDRA-21916][5.0] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 29 lines in 1 file</span></div>
+        <div class="sub">netudima into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5537">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5536">
+        <a class="main" href="cassandra/pr/5536/"><span class="num">#5536</span><span class="title">[CASSANDRA-21916][4.1] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 29 lines in 1 file</span></div>
+        <div class="sub">netudima into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5536">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5535">
+        <a class="main" href="cassandra/pr/5535/"><span class="num">#5535</span><span class="title">[CASSANDRA-21916][4.0] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 29 lines in 1 file</span></div>
+        <div class="sub">netudima into <code>cassandra-4.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5535">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5539">
+        <a class="main" href="cassandra/pr/5539/"><span class="num">#5539</span><span class="title">[CASSANDRA-21916][trunk] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 12 lines in 1 file</span></div>
+        <div class="sub">netudima into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5539">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5538">
+        <a class="main" href="cassandra/pr/5538/"><span class="num">#5538</span><span class="title">[CASSANDRA-21916][6.0] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 12 lines in 1 file</span></div>
+        <div class="sub">netudima into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5538">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5469">
+        <a class="main" href="cassandra/pr/5469/"><span class="num">#5469</span><span class="title">CEP-64 Proxy Execution Support - Core Functionality</span></a>
+        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 3140 lines in 49 files</span></div>
+        <div class="sub">aparna0522 into <code>trunk</code> · no ticket ·
+          <a href="https://github.com/apache/cassandra/pull/5469">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5543">
+        <a class="main" href="cassandra/pr/5543/"><span class="num">#5543</span><span class="title">Only superusers should be able to ALTER or GRANT roles with superuser…</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 73 lines in 5 files</span></div>
+        <div class="sub">frankgh into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21975">CASSANDRA-21975</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5543">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="4637">
+        <a class="main" href="cassandra/pr/4637/"><span class="num">#4637</span><span class="title">CASSANDRA-17693: Reject statements reusing a named bind marker with incompatible types</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 374 lines in 4 files</span></div>
+        <div class="sub">twdamhore into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-17693">CASSANDRA-17693</a> ·
+          <a href="https://github.com/apache/cassandra/pull/4637">GitHub PR</a> · Updated 2026-12-18</div>
+      </li>
       <li class="item" data-project="cassandra" data-pr="5505">
         <a class="main" href="cassandra/pr/5505/"><span class="num">#5505</span><span class="title">Bring jamm in tree</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 9370 lines in 87 files</span></div>
@@ -242,36 +302,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 43 lines in 2 files</span></div>
         <div class="sub">krummas into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21943">CASSANDRA-21943</a> ·
           <a href="https://github.com/apache/cassandra/pull/5517">GitHub PR</a> · Updated 2026-12-16</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5538">
-        <a class="main" href="cassandra/pr/5538/"><span class="num">#5538</span><span class="title">[CASSANDRA-21916][6.0] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
-        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 12 lines in 1 file</span></div>
-        <div class="sub">netudima into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5538">GitHub PR</a> · Updated 2026-12-16</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5537">
-        <a class="main" href="cassandra/pr/5537/"><span class="num">#5537</span><span class="title">[CASSANDRA-21916][5.0] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
-        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 29 lines in 1 file</span></div>
-        <div class="sub">netudima into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5537">GitHub PR</a> · Updated 2026-12-16</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5535">
-        <a class="main" href="cassandra/pr/5535/"><span class="num">#5535</span><span class="title">[CASSANDRA-21916][4.0] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
-        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 29 lines in 1 file</span></div>
-        <div class="sub">netudima into <code>cassandra-4.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5535">GitHub PR</a> · Updated 2026-12-16</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5539">
-        <a class="main" href="cassandra/pr/5539/"><span class="num">#5539</span><span class="title">[CASSANDRA-21916][trunk] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
-        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 12 lines in 1 file</span></div>
-        <div class="sub">netudima into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5539">GitHub PR</a> · Updated 2026-12-16</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5536">
-        <a class="main" href="cassandra/pr/5536/"><span class="num">#5536</span><span class="title">[CASSANDRA-21916][4.1] Fix flaky CompactionStrategyManagerTest.testAutomaticUpgradeConcurrency</span></a>
-        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 29 lines in 1 file</span></div>
-        <div class="sub">netudima into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21916">CASSANDRA-21916</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5536">GitHub PR</a> · Updated 2026-12-16</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="5528">
         <a class="main" href="cassandra/pr/5528/"><span class="num">#5528</span><span class="title">Skip background reconciliation on shards not yet in read placements</span></a>
@@ -344,12 +374,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 166 lines in 3 files</span></div>
         <div class="sub">Yukei7 into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21892">CASSANDRA-21892</a> ·
           <a href="https://github.com/apache/cassandra/pull/5520">GitHub PR</a> · Updated 2026-12-15</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5469">
-        <a class="main" href="cassandra/pr/5469/"><span class="num">#5469</span><span class="title">CEP-64 Proxy Execution Support - Core Functionality</span></a>
-        <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 2176 lines in 41 files</span></div>
-        <div class="sub">aparna0522 into <code>trunk</code> · no ticket ·
-          <a href="https://github.com/apache/cassandra/pull/5469">GitHub PR</a> · Updated 2026-12-15</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="5526">
         <a class="main" href="cassandra/pr/5526/"><span class="num">#5526</span><span class="title">ADD IDENTITY validates ALTER permission on the target role</span></a>
@@ -878,12 +902,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 302 lines in 6 files</span></div>
         <div class="sub">alanwang67 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21841">CASSANDRA-21841</a> ·
           <a href="https://github.com/apache/cassandra/pull/5356">GitHub PR</a> · Updated 2026-11-21</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5444">
-        <a class="main" href="cassandra/pr/5444/"><span class="num">#5444</span><span class="title">CASSANDRA-21913 Improvements to SSTable Import</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 721 lines in 24 files</span></div>
-        <div class="sub">alanwang67 into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21913">CASSANDRA-21913</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5444">GitHub PR</a> · Updated 2026-11-21</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="5443">
         <a class="main" href="cassandra/pr/5443/"><span class="num">#5443</span><span class="title">CASSANDRA-21879 6.0 Fix equals and hashCode of column constraints and document removal of custom constraint providers with TCM</span></a>
@@ -3404,12 +3422,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Small · 124 lines in 4 files</span></div>
         <div class="sub">jaibheem into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-20400">CASSANDRA-20400</a> ·
           <a href="https://github.com/apache/cassandra/pull/4653">GitHub PR</a> · Updated 2026-10-13</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="4637">
-        <a class="main" href="cassandra/pr/4637/"><span class="num">#4637</span><span class="title">CASSANDRA-17693: Missing type checking on reused bind variables</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">3 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 131 lines in 2 files</span></div>
-        <div class="sub">twdamhore into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-17693">CASSANDRA-17693</a> ·
-          <a href="https://github.com/apache/cassandra/pull/4637">GitHub PR</a> · Updated 2026-10-13</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="4616">
         <a class="main" href="cassandra/pr/4616/"><span class="num">#4616</span><span class="title">CASSANDRA-19586: Add hyperlinks to ticket references and pages in FAQ</span></a>
