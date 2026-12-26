@@ -127,12 +127,12 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
     <h1>Pull request reviews</h1>
     <p class="lede">Reports on <a href="https://github.com/apache/cassandra/pulls">apache/cassandra</a>, <a href="https://github.com/apache/cassandra-analytics/pulls">apache/cassandra-analytics</a>, <a href="https://github.com/apache/cassandra-sidecar/pulls">apache/cassandra-sidecar</a> pull requests, by project and by who acts next.
       Each report is advisory; committers decide.</p>
-    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">835</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">33</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">34</span> Cassandra Sidecar</a></nav>
+    <nav class="stats" aria-label="Projects"><a class="stat" href="#p-cassandra"><span class="count">840</span> Cassandra</a><a class="stat" href="#p-analytics"><span class="count">33</span> Cassandra Analytics</a><a class="stat" href="#p-sidecar"><span class="count">34</span> Cassandra Sidecar</a></nav>
   </header>
   <section class="project" id="p-cassandra" aria-labelledby="h-p-cassandra">
-    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">835 reports</span>
+    <div class="project-head"><h2 id="h-p-cassandra">Cassandra</h2><span class="count">840 reports</span>
       <a href="https://github.com/apache/cassandra/pulls">Open PRs on GitHub</a></div>
-    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">7</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">799</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">2</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">27</span> Drafts</a></nav>
+    <nav class="stats" aria-label="Cassandra groups"><a class="stat" href="#g-cassandra-ready"><span class="count">7</span> Ready for a committer</a><a class="stat" href="#g-cassandra-contributor"><span class="count">803</span> Waiting on the contributor</a><a class="stat" href="#g-cassandra-unknown"><span class="count">3</span> Cannot tell yet</a><a class="stat" href="#g-cassandra-draft"><span class="count">27</span> Drafts</a></nav>
     <section class="card group" id="g-cassandra-ready" aria-labelledby="h-g-cassandra-ready">
       <div class="group-head"><h3 id="h-g-cassandra-ready">Ready for a committer</h3><span class="count">7</span><p class="hint">A committer can act now: merge it, or run CI or vote.</p></div>
       <ul>
@@ -181,8 +181,56 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-cassandra-contributor" aria-labelledby="h-g-cassandra-contributor">
-      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">799</span><p class="hint">The contributor has fixes to make first.</p></div>
+      <div class="group-head"><h3 id="h-g-cassandra-contributor">Waiting on the contributor</h3><span class="count">803</span><p class="hint">The contributor has fixes to make first.</p></div>
       <ul>
+      <li class="item" data-project="cassandra" data-pr="5156">
+        <a class="main" href="cassandra/pr/5156/"><span class="num">#5156</span><span class="title">CASSANDRA-21156: Fix NPE on startup when converting the legacy table_count_warn_threshold</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 533 lines in 13 files</span></div>
+        <div class="sub">cheeeee into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21156">CASSANDRA-21156</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5156">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5553">
+        <a class="main" href="cassandra/pr/5553/"><span class="num">#5553</span><span class="title">CASSANDRA-21156: Fix NPE on startup when converting the legacy table_count_warn_threshold (6.0)</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 533 lines in 13 files</span></div>
+        <div class="sub">cheeeee into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21156">CASSANDRA-21156</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5553">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5140">
+        <a class="main" href="cassandra/pr/5140/"><span class="num">#5140</span><span class="title">CASSANDRA-19569: Test offline SSTable rewrite cache-skip interval and carry CHANGES entry</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 127 lines in 3 files</span></div>
+        <div class="sub">cheeeee into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-19569">CASSANDRA-19569</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5140">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5554">
+        <a class="main" href="cassandra/pr/5554/"><span class="num">#5554</span><span class="title">CASSANDRA-19569: Skip source file cache once per preemptive open interval in offline SSTable rewrites (4.1)</span></a>
+        <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 126 lines in 3 files</span></div>
+        <div class="sub">cheeeee into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-19569">CASSANDRA-19569</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5554">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5555">
+        <a class="main" href="cassandra/pr/5555/"><span class="num">#5555</span><span class="title">CASSANDRA-19569: Skip source file cache once per preemptive open interval in offline SSTable rewrites (5.0)</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 129 lines in 3 files</span></div>
+        <div class="sub">cheeeee into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-19569">CASSANDRA-19569</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5555">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5556">
+        <a class="main" href="cassandra/pr/5556/"><span class="num">#5556</span><span class="title">CASSANDRA-19569: Test offline SSTable rewrite cache-skip interval and carry CHANGES entry (6.0)</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 127 lines in 3 files</span></div>
+        <div class="sub">cheeeee into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-19569">CASSANDRA-19569</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5556">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5079">
+        <a class="main" href="cassandra/pr/5079/"><span class="num">#5079</span><span class="title">CASSANDRA-21629: backport CASSANDRA-18145</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">3 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 10065 lines in 56 files</span></div>
+        <div class="sub">driftx into <code>cassandra-4.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21629">CASSANDRA-21629</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5079">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
+      <li class="item" data-project="cassandra" data-pr="5080">
+        <a class="main" href="cassandra/pr/5080/"><span class="num">#5080</span><span class="title">CASSANDRA-21629: Backport CASSANDRA-18145</span></a>
+        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">3 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 10068 lines in 56 files</span></div>
+        <div class="sub">driftx into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21629">CASSANDRA-21629</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5080">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
       <li class="item" data-project="cassandra" data-pr="5551">
         <a class="main" href="cassandra/pr/5551/"><span class="num">#5551</span><span class="title">CASSANDRA-18954 (6.0): Make nodes that replay the cluster metadata log end with the same schema</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 2030 lines in 65 files</span></div>
@@ -206,18 +254,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-fail">Not ready to merge</span><span class="count must">1 must fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 3656 lines in 50 files</span></div>
         <div class="sub">aparna0522 into <code>trunk</code> · no ticket ·
           <a href="https://github.com/apache/cassandra/pull/5469">GitHub PR</a> · Updated 2026-12-26</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5080">
-        <a class="main" href="cassandra/pr/5080/"><span class="num">#5080</span><span class="title">CASSANDRA-21629: Backport CASSANDRA-18145</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">3 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 10055 lines in 56 files</span></div>
-        <div class="sub">driftx into <code>cassandra-4.1</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21629">CASSANDRA-21629</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5080">GitHub PR</a> · Updated 2026-12-26</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5079">
-        <a class="main" href="cassandra/pr/5079/"><span class="num">#5079</span><span class="title">CASSANDRA-21629: backport CASSANDRA-18145</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">3 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 10052 lines in 56 files</span></div>
-        <div class="sub">driftx into <code>cassandra-4.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21629">CASSANDRA-21629</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5079">GitHub PR</a> · Updated 2026-12-26</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="5477">
         <a class="main" href="cassandra/pr/5477/"><span class="num">#5477</span><span class="title">CASSANDRA-21941 (trunk): Keep pooled direct buffer attachments usable by SunJCE on JDK 25</span></a>
@@ -2775,12 +2811,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="sub">krummas into <code>cassandra-6.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21582">CASSANDRA-21582</a> ·
           <a href="https://github.com/apache/cassandra/pull/5033">GitHub PR</a> · Updated 2026-10-15</div>
       </li>
-      <li class="item" data-project="cassandra" data-pr="5156">
-        <a class="main" href="cassandra/pr/5156/"><span class="num">#5156</span><span class="title">CASSANDRA-21156 Avoid initializing system keyspaces during legacy threshold conversion</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 417 lines in 12 files</span></div>
-        <div class="sub">cheeeee into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21156">CASSANDRA-21156</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5156">GitHub PR</a> · Updated 2026-10-15</div>
-      </li>
       <li class="item" data-project="cassandra" data-pr="5117">
         <a class="main" href="cassandra/pr/5117/"><span class="num">#5117</span><span class="title">CASSANDRA-21652; don&#x27;t replicate to LEFT nodes</span></a>
         <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">1 fix</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 32 lines in 3 files</span></div>
@@ -2972,12 +3002,6 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
         <div class="meta"><span class="chip s-should">Waiting for review</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 303 lines in 10 files</span></div>
         <div class="sub">cheeeee into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21094">CASSANDRA-21094</a> ·
           <a href="https://github.com/apache/cassandra/pull/5133">GitHub PR</a> · Updated 2026-10-14</div>
-      </li>
-      <li class="item" data-project="cassandra" data-pr="5140">
-        <a class="main" href="cassandra/pr/5140/"><span class="num">#5140</span><span class="title">CASSANDRA-19569 Advance the offline SSTable rewrite cache advice position</span></a>
-        <div class="meta"><span class="chip s-should">Needs changes</span><span class="count">2 fixs</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Medium · 119 lines in 3 files</span></div>
-        <div class="sub">cheeeee into <code>trunk</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-19569">CASSANDRA-19569</a> ·
-          <a href="https://github.com/apache/cassandra/pull/5140">GitHub PR</a> · Updated 2026-10-14</div>
       </li>
       <li class="item" data-project="cassandra" data-pr="5134">
         <a class="main" href="cassandra/pr/5134/"><span class="num">#5134</span><span class="title">CASSANDRA-21085 Preserve offsets when splitting cache eviction requests larger than 2 GiB</span></a>
@@ -4980,8 +5004,14 @@ footer { font-size: var(--fs-sm); color: var(--ink-3); border-top: 1px solid var
       </ul>
     </section>
     <section class="card group" id="g-cassandra-unknown" aria-labelledby="h-g-cassandra-unknown">
-      <div class="group-head"><h3 id="h-g-cassandra-unknown">Cannot tell yet</h3><span class="count">2</span><p class="hint">Some required inputs could not be read, so the tool cannot say.</p></div>
+      <div class="group-head"><h3 id="h-g-cassandra-unknown">Cannot tell yet</h3><span class="count">3</span><p class="hint">Some required inputs could not be read, so the tool cannot say.</p></div>
       <ul>
+      <li class="item" data-project="cassandra" data-pr="5552">
+        <a class="main" href="cassandra/pr/5552/"><span class="num">#5552</span><span class="title">CASSANDRA-21156: Fix NPE on startup when converting the legacy table_count_warn_threshold (5.0)</span></a>
+        <div class="meta"><span class="chip s-unknown">Cannot tell yet</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 542 lines in 11 files</span></div>
+        <div class="sub">cheeeee into <code>cassandra-5.0</code> · <a href="https://issues.apache.org/jira/browse/CASSANDRA-21156">CASSANDRA-21156</a> ·
+          <a href="https://github.com/apache/cassandra/pull/5552">GitHub PR</a> · Updated 2026-12-26</div>
+      </li>
       <li class="item" data-project="cassandra" data-pr="4961">
         <a class="main" href="cassandra/pr/4961/"><span class="num">#4961</span><span class="title">configurable compression algorithm for LCS (CASSANDRA-21533)</span></a>
         <div class="meta"><span class="chip s-unknown">Cannot tell yet</span><span class="acts">Next: <b>Contributor</b></span><span class="effort">Review effort: Large · 465 lines in 6 files</span></div>
